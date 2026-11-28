@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" width="800" height="760">
+  <defs>
+    <style>
+      .bg { fill: #050505; }
+      .title-white { fill: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; }
+      .subtitle-gray { fill: #cccccc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; }
+      .box-green { fill: #0d140e; stroke: #235c2a; stroke-width: 1.5; }
+      .box-gray { fill: #242424; }
+      .arrow { stroke: #ffffff; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="760" class="bg" />
+
+  <!-- Section 1: Data sources -->
+  <text x="20" y="32" class="title-white" font-size="18">1. Data sources</text>
+
+  <text x="150" y="80" class="title-white" text-anchor="middle">RIS / PACS</text>
+  <text x="150" y="102" class="subtitle-gray" text-anchor="middle">Exam activity</text>
+
+  <text x="400" y="80" class="title-white" text-anchor="middle">QGenda</text>
+  <text x="400" y="102" class="subtitle-gray" text-anchor="middle">Schedules</text>
+
+  <text x="650" y="80" class="title-white" text-anchor="middle">Reporting</text>
+  <text x="650" y="102" class="subtitle-gray" text-anchor="middle">XML / CSV</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 400 130 L 400 146 M 395 141 L 400 146 L 405 141" class="arrow" />
+
+  <!-- Section 2: Data ingestion and validation -->
+  <rect x="20" y="160" width="760" height="84" rx="8" class="box-green" />
+  <text x="400" y="196" class="title-white" text-anchor="middle">2. Data ingestion and validation</text>
+  <text x="400" y="222" class="subtitle-gray" text-anchor="middle">Imports, schema mapping, normalization, duplicate detection, quality checks</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 400 262 L 400 278 M 395 273 L 400 278 L 405 273" class="arrow" />
+
+  <!-- Section 3: Self-hosted analytical database -->
+  <rect x="20" y="292" width="760" height="84" rx="8" class="box-gray" />
+  <text x="400" y="328" class="title-white" text-anchor="middle">3. Self-hosted analytical database</text>
+  <text x="400" y="354" class="subtitle-gray" text-anchor="middle">SQL Server initially; retain SQLite for development</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 400 394 L 400 410 M 395 405 L 400 410 L 405 405" class="arrow" />
+
+  <!-- Section 4: Rad-Data application -->
+  <rect x="20" y="424" width="760" height="84" rx="8" class="box-gray" />
+  <text x="400" y="460" class="title-white" text-anchor="middle">4. Rad-Data application</text>
+  <text x="400" y="486" class="subtitle-gray" text-anchor="middle">Authentication, authorization, calculations, reporting, audit logging</text>
+
+  <!-- Sub-roles under Section 4 -->
+  <text x="210" y="555" class="title-white" text-anchor="middle">My Data</text>
+  <text x="210" y="577" class="subtitle-gray" text-anchor="middle">Individual reader</text>
+
+  <text x="590" y="555" class="title-white" text-anchor="middle">Admin</text>
+  <text x="590" y="577" class="subtitle-gray" text-anchor="middle">Group analytics</text>
+
+  <!-- Divider Line -->
+  <line x1="20" y1="620" x2="780" y2="620" stroke="#1f1f1f" stroke-width="1" />
+
+  <!-- Bidirectional Arrows -->
+  <path d="M 396 645 L 396 661 M 391 656 L 396 661 L 401 656" class="arrow" />
+  <path d="M 406 661 L 406 645 M 401 650 L 406 645 L 411 650" class="arrow" />
+
+  <!-- Section 5: Future integration -->
+  <text x="400" y="696" class="title-white" text-anchor="middle">5. Future integration</text>
+  <text x="400" y="722" class="subtitle-gray" text-anchor="middle">Google Cloud / BigQuery / enterprise reporting</text>
+</svg>
