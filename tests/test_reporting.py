@@ -269,7 +269,7 @@ def test_streamlit_production_identity_and_admin_read_time(tmp_path, monkeypatch
 
 def test_sql_server_reporting_roles_and_promotion():
     """Use only the isolated SQL Server instance started by the CI job."""
-    from contextlib import closing
+    from contextlib import closing, contextmanager
     import os
     from pathlib import Path
     import time
@@ -302,8 +302,17 @@ def test_sql_server_reporting_roles_and_promotion():
             CREATE USER test_reviewer WITHOUT LOGIN;
             ALTER ROLE rad_data_quarantine_review ADD MEMBER test_reviewer;""")
 
-    with closing(pyodbc.connect(test_dsn)) as importer:
-        importer.execute("EXECUTE AS USER = 'test_importer'")
+    @contextmanager
+    def connect_as(user):
+        with closing(pyodbc.connect(test_dsn)) as conn:
+            conn.execute("DECLARE @role_user sysname = ?; EXECUTE AS USER = @role_user;", user)
+            try:
+                yield conn
+            finally:
+                conn.rollback()
+                conn.execute("REVERT")
+
+    with connect_as("test_importer") as importer:
         first = load(importer, [exam(n, "2026-07-01", reader=f"r{n % 5}") for n in range(12)])
         assert first.status == "promoted"
         stored = importer.execute("SELECT cpt, job_time_secs, job_time_mins, wrvu, wu FROM rd_exam").fetchone()
@@ -314,32 +323,24 @@ def test_sql_server_reporting_roles_and_promotion():
         assert second.flagged_missing == 11
         assert report_store.exam_rows(importer, administrator=True)["WorkUnits"].tolist() == [6]
         assert [row[0] for row in importer.execute("SELECT field_name FROM rd_exam_change")] == ["WorkUnits"]
-        importer.execute("REVERT")
-        importer.commit()
 
-    with closing(pyodbc.connect(test_dsn)) as reviewer:
-        reviewer.execute("EXECUTE AS USER = 'test_reviewer'")
+    with connect_as("test_reviewer") as reviewer:
         case = snapshot.quarantine_queue(reviewer)[0]
         revised = snapshot.resolve_quarantine(reviewer, case["release_id"], case["case_id"],
                                               "restore", "ci-owner", "Producer confirmed exam")
         assert len(snapshot.quarantine_queue(reviewer)) == 10
         assert reviewer.execute("SELECT action FROM rd_quarantine_decision").fetchone()[0] == "restore"
 
-    with closing(pyodbc.connect(test_dsn)) as reader:
-        reader.execute("EXECUTE AS USER = 'test_reporter'")
+    with connect_as("test_reporter") as reader:
         assert report_store.metadata(reader).release_id == revised
         assert len(report_store.exam_rows(reader, administrator=True)) == 2
         with pytest.raises(pyodbc.Error):
             reader.execute("SELECT reason FROM rd_quarantine_decision")
-        reader.rollback()
-        reader.execute("REVERT")
 
-    with closing(pyodbc.connect(test_dsn)) as importer:
-        importer.execute("EXECUTE AS USER = 'test_importer'")
+    with connect_as("test_importer") as importer:
         snapshot.activate(importer, first.batch_id, "ci")
 
-    with closing(pyodbc.connect(test_dsn)) as reader:
-        reader.execute("EXECUTE AS USER = 'test_reporter'")
+    with connect_as("test_reporter") as reader:
         assert report_store.metadata(reader).release_id == first.batch_id
         assert report_store.group_months(reader, 10, 5)["Exams"].tolist() == [12]
         assert report_store.exam_rows(reader, reader="r1")["WorkUnits"].tolist() == [4.5] * 3
