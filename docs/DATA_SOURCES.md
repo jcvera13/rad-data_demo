@@ -83,3 +83,15 @@ The saved November 8 zero-exam response and the saved initial page before the wo
 The supplied network capture shows a form POST with DateFilterString for December 13, 2026. The server returned HTTP 200 without a redirect and included Summary and Detail rows for that date. The initial GET also returned HTTP 200 and showed both no-results messages. This confirms how a nonempty date submission is sent and why HTTP 200 alone cannot verify an empty result. The capture contains no zero-result POST.
 
 A second capture contains the direct form POST for November 8, 2026 (DateFilterString = 11/8/2026). The endpoint responded HTTP 200 without a redirect, with both no-results messages and neither result table. The page did not echo the date, and its response body was byte-for-byte identical to the initial GET in the earlier capture. This confirms the empty layout as a response to a known valid submission. An automated fetch can associate that layout with the date through the request and its direct response. A standalone saved page cannot independently identify its date.
+
+## PHP Assigned report timestamps
+
+The owner confirmed Pacific time (America/Los_Angeles) for all three fields.
+
+| Field | Source and meaning | Use in Rad-Data |
+|---|---|---|
+| StatusTime | Merge PACS Pacific calendar date when the exam status changed. | Preserve date-only precision. Use the separate snapshot capture timestamp for when RadFetch observed the queue. |
+| SignedDateTime | Mutable RIS timestamp in Pacific time. The feed sets it at first imaging completion and updates it at first interpretation completion. | Retain each observed value with the exam state and capture time. Apply Pacific daylight-saving rules to offset-free values. Confirm which status identifies interpretation completion before using the timestamp for first-sign credit, shift boundaries, or turnaround. |
+| ReportDate | In the supplied Assigned reports, it is the Pacific calendar date displayed by SignedDateTime. | Treat it as the Assigned report's date. A first-final reporting date requires confirmed interpretation evidence. |
+
+All 328 Detail rows across the two saved Assigned pages agreed on the displayed SignedDateTime calendar date and ReportDate. This included 285 UR rows and 43 FI rows. Use the Fluency first-final evidence for completed-read reconciliation.

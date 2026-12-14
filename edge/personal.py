@@ -24,3 +24,32 @@ def show_history(user, cfg):
               "recorded_wu":"Recorded WU", "reference_wu":"Reference WU",
               "unmapped_procedures":"Procedures without WU", "conflicting_wu_procedures":"Procedures with conflicting WU"}
     st.dataframe([{label: row[key] for key,label in labels.items()} for row in rows], hide_index=True)
+
+
+def show_counter(user, cfg):
+    from datetime import datetime, timedelta, timezone
+    from pathlib import Path
+    from .counter import personal
+    from .model import PACIFIC
+
+    st.subheader("My daily completed exams")
+    day = st.date_input("Pacific report date", value=datetime.now(PACIFIC).date(), key="php_counter_day")
+    try:
+        snapshot = personal(Path(cfg["daily_counter"]), day.isoformat(), user, cfg["demo"])
+        stale_after = timedelta(minutes=float(cfg.get("counter_stale_minutes", 60)))
+    except (ValueError, OSError, sqlite3.Error):
+        st.info("Daily counter unavailable.")
+        return
+    if snapshot is None or snapshot[1] is None:
+        st.info("Waiting for a validated report for this date.")
+        if snapshot:
+            st.warning("The latest refresh failed validation.")
+        return
+    attempted, validated, count = snapshot
+    st.metric("Provisional completed accessions", count)
+    through = datetime.fromisoformat(validated)
+    st.caption(f"Last validated snapshot captured {through.astimezone(PACIFIC):%Y-%m-%d %H:%M %Z}.")
+    if attempted > validated:
+        st.warning("The latest refresh failed validation. Showing the previous complete snapshot.")
+    elif datetime.now(timezone.utc) - through > stale_after:
+        st.info("Historical or stale snapshot. Check the capture time before using this count.")

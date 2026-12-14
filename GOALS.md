@@ -1,6 +1,6 @@
 # Rad-Data — Goals
 
-Updated 2026-12-13. Owner: jcvera. Development takes place on a separate workstation. The clinical Windows PACS workstation supports per-user Python 3.13 and has access to the internal PHP tables and XML interface.
+Updated 2026-12-14. Owner: jcvera. Development takes place on a separate workstation. The clinical Windows PACS workstation supports per-user Python 3.13 and has access to the internal PHP tables and XML interface.
 
 ## Primary outcome
 A persistent, accession-indexed daily exam read log and historical counter, using historical Fluency exports, authorized PHP reporting views and optional XML activity. Reporting must remain available when XML or remote connectivity is unavailable. Show completed exams and mapped WU/PPC by reader and Pacific read date, with explicit source coverage and verification status.
@@ -22,17 +22,23 @@ A persistent, accession-indexed daily exam read log and historical counter, usin
 | M0 | Source definitions and architecture are documented. The [offline inventory and synthetic reconciliation](docs/OFFLINE_CHECK.md) cover reusable import, lookup, schema, UI and test components. |
 | M1 | The synthetic offline gate passes. RadFetch parses saved CSV and PHP tables. RadCapture accepts packaged XML fixtures only. The SQLite outbox and separate receiver support replay and reject malformed batches. |
 | M2 | The read-only history command groups provisional first-final accessions by day and reader. It reports recorded WU, reference-matched WU, and missing or conflicting procedure values separately. All three eligible synthetic accessions match the independent answer sheets by reader, date and WU. One disputed accession remains excluded. Independent producer first-final evidence and clinical reader reconciliation are pending. |
-| M3 | The optional synthetic My Data panel shows personal provisional counts, observed dates and last eligible capture. A Streamlit test switches between two members on the actual My Data page with the workers stopped and confirms that a bad WU reference leaves the legacy reports available. Verified counts, personal activity logging and stale-feed indicators remain open. |
-| M4 | Live access remains disabled. Pilot acceptance requires producer validation, independent reconciliation and Windows tests demonstrating that collection cannot interfere with clinical interface files. |
-| M5 | Assignment snapshots remain deferred pending validation and authorization. |
+| M3 | The optional synthetic My Data panel shows personal provisional counts, observed dates and last eligible capture. A Streamlit test switches between two members on the actual My Data page with the workers stopped and confirms that a bad WU reference leaves the legacy reports available. The offline counter now publishes validated PHP snapshots to My Data with reader-scoped counts and freshness indicators. Verified counts remain open. Personal activity logging remains open. |
+| M4 | Live access remains disabled. The report-fed pilot requires approved read-only PHP access, validated clinical sign-in and reader mapping, and reconciliation with an independent first-final export. Optional live XML capture separately requires Windows tests demonstrating that collection cannot interfere with clinical interface files. |
+| M5 | Both saved Assigned pages reconciled Summary counts and WU to Detail. Pacific timestamp meanings are documented. Synthetic adapters, snapshot history, and remaining-WU views remain pending, along with authorization for live access. |
 
-The 18 synthetic edge tests pass on the current schema. The recovery drill restored coordinated sender and receiver backups both before receiver commit and after commit with acknowledgement interrupted. Replay preserved daily counts, WU and receipts. Older-schema upgrades and independently timed backups remain untested. See the [edge runbook](docs/EDGE.md) for reproduction commands.
+The 19 synthetic edge tests pass on the current schema. The recovery drill restored coordinated sender and receiver backups both before receiver commit and after commit with acknowledgement interrupted. Replay preserved daily counts, WU and receipts. Older-schema upgrades and independently timed backups remain untested. See the [edge runbook](docs/EDGE.md) for reproduction commands.
 
 ### RadFetch daily PHP validation
 
 - Duplicate replay passed. Summary AMT and raw Detail ExamAmt both totaled 8. Six Detail rows became five after removing one identical duplicate. RadFetch flagged one accession with conflicting reader and ExamValue fields and withheld it. The two remaining eligible procedure rows counted as one provisional accession. A partial response preserved the prior batch.
 - Zero-result replay passed. The same HTML yielded zero eligible accessions and no batch with a direct HTTP 200 POST for 11/8/2026 and was rejected with initial GET metadata. Wrong or invalid dates, redirects, failed HTTP status, missing context and a body digest mismatch were also rejected.
 - The saved December 3 report reconciled exactly at 791 amount units across 10 readers and 100 reader-by-modality cells. The offline parser tests used synthetic data. Live retrieval and clinical reconciliation remain pending.
+
+## Next report-fed milestone
+
+The [offline daily counter](docs/README_OFFLINE_COUNTER.md) retains the latest validated PHP result per day, including confirmed zeroes, and preserves it across rejected refreshes. Next, reconcile representative clinical days by accession, reader, date and WU after access approval. The optional Assigned workflow can proceed independently.
+
+The local demo reference now uses 10.32 WU for MRBRBDIWWO. The wider WU reference review is pending, including unresolved and changed entries. Clinical first-final validation is a separate release gate.
 
 ## Out of scope for MVP
 Enterprise-wide agents, direct SQL Server integration, production hosting deployment, new authentication stacks, clinical write-back, comprehensive reading-time estimation, and QGenda integration. Preserve future compatibility with approved infrastructure.

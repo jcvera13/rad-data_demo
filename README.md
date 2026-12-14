@@ -60,3 +60,5 @@ Pick who you are in the sidebar ("Sign in as"): `demo_rad01` is a member, `demo_
 - **My data layout:** a Minimalist / Verbose toggle at the top of My data. Verbose is the full page (default). Minimalist shows only the five headline numbers, My work units per week and My modality mix; the choice lasts for the browser session.
 - **Admin > Assignment vs read:** named table of exams read, WU read, picked up (read an exam assigned to someone else) and assigned to them but read by others. Uses the `AssignedTo` column (Merge PACS Assignment).
 - **AssignedTo privacy:** never sent to members; admins see real IDs; group views map it with the same R01... aliases as Radiologist.
+
+For a local replay of the PHP daily exam count in My Data, follow the [offline counter setup and test guide](docs/README_OFFLINE_COUNTER.md).

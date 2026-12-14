@@ -36,7 +36,7 @@ DEFAULTS = {"auth_mode": "dev", "default_days": 180, "range_presets": [30, 90, 1
 def load_config(path: str | Path | None = None) -> dict:
     p = Path(path or os.environ.get("RAD_DATA_CONFIG") or HERE / "rad_data.json")
     cfg = {**DEFAULTS, **json.loads(p.read_text(encoding="utf-8"))}
-    for k in ("database", "reference", "audit_log", "edge_receiver", "edge_catalog", "edge_reference"):
+    for k in ("database", "reference", "audit_log", "daily_counter", "edge_receiver", "edge_catalog", "edge_reference"):
         if cfg.get(k) and not Path(cfg[k]).is_absolute():
             cfg[k] = str((p.parent / cfg[k]).resolve())
     cfg["users"] = {str(k).strip().lower(): v for k, v in cfg["users"].items()}
