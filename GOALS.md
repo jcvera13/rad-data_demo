@@ -34,6 +34,12 @@ The 19 synthetic edge tests pass on the current schema. The recovery drill resto
 - Zero-result replay passed. The same HTML yielded zero eligible accessions and no batch with a direct HTTP 200 POST for 11/8/2026 and was rejected with initial GET metadata. Wrong or invalid dates, redirects, failed HTTP status, missing context and a body digest mismatch were also rejected.
 - The saved December 3 report reconciled exactly at 791 amount units across 10 readers and 100 reader-by-modality cells. The offline parser tests used synthetic data. Live retrieval and clinical reconciliation remain pending.
 
+### Daily counter acceptance checks, December 14, 2026
+
+- Owner demo, reader switching. For the December 3 fixture, My Data showed 1 provisional accession for demo_rad01, 0 for demo_rad03, and 1 again after switching back.
+- Owner demo, missing date. December 4 displayed the waiting message. Returning to December 3 restored the saved count of 1.
+- Automated recovery, disposable synthetic database. Running `python -m unittest -v edge.test_counter` passed (1 test). A partial refresh retained 1 with a warning, a later confirmed empty POST published 0, and replaying the older snapshot retained 0.
+
 ## Next report-fed milestone
 
 The [offline daily counter](docs/README_OFFLINE_COUNTER.md) retains the latest validated PHP result per day, including confirmed zeroes, and preserves it across rejected refreshes. Next, reconcile representative clinical days by accession, reader, date and WU after access approval. The optional Assigned workflow can proceed independently.
