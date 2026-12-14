@@ -1,0 +1,792 @@
+exam,part,WorkUnits,ppc,modality,log,ExamCode
+cr*,***,,,cr,cr,
+ct*,***,,,ct,,
+mr*,***,,,mr,mr,
+nm*,***,,,nm,nm,
+pt*,***,,,pt,pt,
+us*,***,1.98,,us,us,
+cr abdomen 1v,body,1,,cr,xr,74000
+cr abdomen complete 2v,body,1,,cr,xr,74020
+cr acute abdomen 2v/chest 1v,body,1,,cr,xr,74022
+CR CHEST DECUBITUS 2V,body,1,,cr,xr,71035
+CR NOSE TO RECTUM FOR FOREIGN BODY 1V,body,1,,cr,xr,76010
+ct abdomen w/ contrast,body,7.42,,ct,ct,74160
+ct abdomen w/o contrast,body,6.28,,ct,ct,74150
+ct abdomen w/wo contra,body,8.44,,ct,ct,
+ct abdomen w/wo contrast,body,8.44,,ct,ct,74170
+ct abdomen w/wo contrast - adrenal protocol,body,8.44,,ct,ct,74170 ADRENAL
+ct abdomen w/wo contrast pelvis w/ contrast,body,8.44,,ct,ct ap,74178 WWO
+CT ABDOMEN W/WO PELVIS W/IV CONTRAST ORAL CONTRAST PROTOCOL,body,8.44,,ct,ct ap,
+ct abdomen/pelvis rena,body,6.28,,ct,ct ap,
+ct abdomen/pelvis renal stone protocol w/o contrast,body,6.28,,ct,ct ap,74176 STONE
+CT ABDOMEN/PELVIS SMALL BOWEL PROTOCOL W/O CONTRAST,body,6.28,,ct,ct ap,74176 SBW
+ct abdomen/pelvis w/ c,body,7.42,,ct,ct ap,
+ct abdomen/pelvis w/ contrast,body,7.42,,ct,ct ap,74177
+ct abdomen/pelvis w/iv contrast oral contrast protocol,body,7.42,,ct,ct ap,
+ct abdomen/pelvis w/o,body,6.28,,ct,ct ap,
+ct abdomen/pelvis w/o contrast,body,6.28,,ct,ct ap,74176
+CT ABDOMEN/PELVIS W/O IV CONTRAST ORAL CONTRAST PROTOCOL,body,6.28,,ct,ct ap,
+ct abdomen/pelvis w/wo,body,8.44,,ct,ct ap,
+ct abdomen/pelvis w/wo contrast - urogram protocol,body,8.44,,ct,ct ap,74178 UROGRAM
+ct abdomen/pelvis with contrast - small bowel protocol,body,7.42,,ct,ct ap,74177 SBW
+CT CHEST W/ ABDOMEN W/WO PELVIS W/ ORAL CONTRAST PROTOCOL,body,12.15,,ct,ct cap,
+CT CHEST W/ ABDOMEN W/WO PELVIS W/IV CONTRAST ORAL PROTOCOL,body,12.15,,ct,ct cap,
+ct chest w/ contrast abdomen w/wo contrast,body,12.15,,ct,ct,71260 ABD
+ct chest w/contrast abdomen w/wo contrast pelvis w/ contrast,body,12.15,,ct,ct cap,71260 ABD PEL
+ct chest/abdomen w/ contrast,body,8.07,,ct,ct cap,71260 CH ABD W
+ct chest/abdomen w/o contrast,body,9.19,,ct,ct cap,71250 ABD
+ct chest/abdomen/pelvis,body,9.63,,ct,ct cap,
+ct chest/abdomen/pelvis w/ contrast,body,9.63,,ct,ct cap,71260 CAP
+ct chest/abdomen/pelvis w/iv contrast oral contrast protocol,body,9.63,,ct,ct cap,
+ct chest/abdomen/pelvis w/o contrast,body,9.19,,ct,ct cap,71250 CAP
+CT CHEST/ABDOMEN/PELVIS W/O IV CONTRAST ORAL CONTRAST PROTOCOL,body,9.19,,ct,ct cap,
+ct pelvis w/ contrast,body,7.42,,ct,ct,72193
+ct pelvis w/o contrast,body,6.28,,ct,ct,72192
+ct pelvis w/wo contrast,body,8.44,,ct,ct,72194
+cta abd aorta/bilat lower extremity runoff,body,14.37,,cta,xx,75635
+cta abdomen pelvis with contrast,body,14.37,,cta,xx,74174 AP
+cta abdomen with contrast,body,14.37,,cta,xx,74175
+cta chest/abdomen/pelvis with iv contrast,body,14.37,,cta,xx,71275 CAP
+CTA CHEST/ABDOMEN/PELVIS WITH IV CONTRAST ROBOTIC PROTOCOL,body,14.37,,cta,xx,71275 CAP ROB
+cta pelvis w/ contrast,body,8.44,,cta,xx,72191
+cta pelvis w/wo contrast,body,8.44,,cta,ct,
+MR ABDOMEN W/ CONTRAST,body,6.53,,mr,mr,74182
+mr abdomen w/ mrcp w/o contrast,body,10.15,,mr,mr,74181 MRCP
+mr abdomen w/ mrcp w/wo contrast,body,10.15,,mr,mr,74183 MRCP
+mr abdomen w/o contrast,body,6.53,,mr,mr,74181
+mr abdomen w/wo contrast,body,10.15,,mr,mr,74183
+mr abdomen w/wo eovist contrast,body,10.15,,mr,mr,74183 EOVIST
+mr abdomen without and with eovist contrast,body,10.15,,mr,mr,
+MR ABDOMEN/PELVIS SMALL BOWEL PROTOCOL W/ CONTRAST,body,10.15,,mr,mr,74182 PEL SB | MRABDPLSBW
+mr abdomen/pelvis small bowel protocol w/ wo contrast,body,10.15,,mr,mr,74183 PELVIS SB | MRABDPLSBWWO
+mr abdomen/pelvis small bowel protocol w/o contrast,body,6.53,,mr,mr,74181 PELVIS SB | MRABDPLSBWO
+mr abdomen/pelvis w/o contrast,body,6.53,,mr,mr,74181 PELVIS
+mr abdomen/pelvis w/wo contrast,body,10.15,,mr,mr,74183 PELVIS
+mr abdomen/pelvis wo/w contrast w/ mrcp,body,10.15,,mr,mr,74183 PELVIS MRCP
+mr chest w/o contrast,body,6.53,,mr,mr,71550
+mr chest w/wo contrast,body,10.15,,mr,mr,71552
+mr male pelvis scrotum w/o contrast,body,6.53,,mr,mr,72195 SCROTUM
+mr male pelvis scrotum w/wo contrast,body,10.15,,mr,mr,72197 SCROTUM
+MR PELVIS FEMALE W/ CONTRAST,body,6.53,,mr,mr,72196 FEMALE
+mr pelvis female w/o contrast,body,6.53,,mr,mr,72195 FEMALE
+mr pelvis female w/wo contrast,body,10.15,,mr,mr,72197 FEMALE
+mr pelvis male w/o contrast,body,6.53,,mr,mr,72195 MALE
+mr pelvis male w/wo contrast,body,10.15,,mr,mr,72197 MALE
+mr pelvis prostate staging protocol w/o contrast,body,10.72,,mr,mr,
+mr pelvis prostate staging protocol w/wo contrast,body,10.72,,mr,mr,
+mr pelvis prostate staging protocol w/wo contrast w/ 3d,body,10.72,,mr,mr,72197 PROSTATE 3D
+mr pelvis rectal wwo,body,10.15,,mr,mr,MRPELRECWWO
+mr pelvis w/o contrast,body,6.53,,mr,mr,72195 MSK
+mr pelvis w/wo contrast,body,10.15,,mr,mr,72197 MSK
+MR PROSTATE SURVEILLANCE/STAGING W/WO CONTRAST,body,10.59,,mr,mr,72197 PROSTATE
+MR SCREENING PROSTATE,body,10.72,,mr,mr,72195 PROSTATE
+MR SMALL BOWEL W/WO CONTRAST,body,10.15,,mr,mr,72197 SMB | MRSBWWO
+mr venogram pelvis with or without,body,10.15,,mr,mr,72198 MRV
+mra abdomen w/ and w/o contrast,body,6.53,,mr,mr,
+mra abdomen w/ wo contrast,body,6.53,,mr,mr,
+mra abdomen/pelvis w and w/o contrast,body,6.53,,mr,mr,
+MRI ABDOMEN W/ELASTOGRAPHY W/WO CONTRAST,body,10.15,,mr,mr,MRABDELASTWWO
+MRI ABDOMEN W/ELASTOGRAPHY WO CONTRAST,body,10.15,,mr,mr,MRABDELASTWO
+NM BONE SCAN LIMITED,body,2.32,,nm,nm,78300
+NM BONE SCAN SPECT,body,2.32,,nm,nm,78320
+nm bone scan whole body,body,2.32,,nm,nm,78306
+nm bone three phase,body,2.32,,nm,nm,78315
+nm gastric emptying study,body,2.32,,nm,nm,78264
+NM HEPATOBILIARY IMAGING,body,2.32,,nm,nm,78226 | NMHEP
+nm hepatobiliary imaging with ef,body,2.32,,nm,nm,78227
+NM INDIUM WBC SCAN LIMITED,body,2.32,,nm,nm,
+NM INDIUM WBC SCAN WHOLE BODY,body,2.32,,nm,nm,78806
+NM LIVER SPECT IMAGING,body,2.32,,nm,nm,
+NM LIVER SPECT RBC IMAGING,body,2.32,,nm,nm,
+nm lung perfusion,body,2.32,,nm,nm,78580
+NM LYMPHATIC IMAGING,body,2.32,,nm,nm,
+NM MUGA STUDY REST-SINGLE,body,2.32,,nm,nm,
+nm parathyroid w/ spect,body,2.32,,nm,nm,78071
+NM RENAL FLOW/FUNCTION,body,2.32,,nm,nm,NMRENFLOFUN
+nm renal flow/function w/o and w/ lasix,body,2.32,,nm,nm,
+nm renal function/flow w/ lasix,body,2.59,,nm,nm,78708 LASIX
+NM TC99M WBC SCAN LIMITED,body,2.32,,nm,nm,78805 TC99M
+NM THYROID ABLATION,body,2.32,,nm,nm,
+NM THYROID METS WHOLE BODY,body,2.32,,nm,nm,
+NM THYROID METS WHOLE BODY - POST ABLATION,body,2.32,,nm,nm,
+NM THYROID METS WHOLE BODY - THYROGEN,body,2.32,,nm,nm,
+NM THYROID SCAN,body,2.32,,nm,nm,
+nm thyroid uptake multi w/ img,body,2.32,,nm,pt,78014 MULTI
+NM THYROID UPTAKE ONLY,body,2.32,,nm,nm,
+NM THYROID UPTAKE SINGLE W/ IMG,body,2.32,,nm,nm,78014 SINGLE
+NM V/Q VENTILATION PERFUSION LUNG SCAN,body,2.32,,nm,nm,
+pt pet/ct axumin skull to thigh,body,10.49,,pt,pt,78815 AXUMIN
+PT PET/CT F-18 SODIUM FLUORIDE WHOLE BODY,body,10.49,,pt,pt,78816 NAF | PTWBF18NAF
+pt pet/ct f18 cerianna skull-thigh,body,10.49,,pt,pt,78815 CERIANNA
+pt pet/ct f18 posluma psma skull-thigh,body,10.49,,pt,pt,PTF18POSPSMASTT
+pt pet/ct f18 psma skull to thigh,body,10.49,,pt,pt,78815 PSMA PYL | PTF18PSMASTT
+pt pet/ct fdg skull to thigh,body,10.49,,pt,pt,78815 FDG
+pt pet/ct ga 68 dotatate skull base to thigh,body,10.49,,pt,pt,78815 GA68 DOT
+pt pet/ct ga68 psma skull-thigh,body,10.49,,pt,pt,78815 PSMA GA68
+pt pet/ct skull base to thigh,body,10.49,,pt,pt,78815
+pt pet/ct whole body,body,10.49,,pt,pt,78816
+PT PET/CT WHOLE BODY TARGET PROTOCOL,body,10.49,,pt,pt,
+rf hysterosalpingogram,body,15,,rf,rf,74740
+RF HYSTEROSALPINGOGRAM ESSURE,body,14.0625,,rf,rf,
+us abdomen complete,body,1.98,,us,us,76700
+us abdomen limited,body,1.98,,us,us,76705 | USABDLMTDEXT
+us abdomen limited ruq,body,1.98,,us,us,76705 RUQ | USABDLMTDRUQEXT
+us aorta,body,1.98,,us,us,USAT | USATEXT
+us aorta screening,body,1.98,,us,us,76706 | USAORSCRAIREXT
+us arterial lower extremity bilat,body,1.98,,us,us,USEXTBAR
+us arterial lower extremity bilat w/ aorta,body,1.98,,us,us,93925 ART LOWER EXT BIL
+us arterial lower extremity lt w/ aorta,body,1.98,,us,us,93926 ART LOWER EXT LT
+us arterial lower extremity rt w/ aorta,body,1.98,,us,us,93926 ART LOWER EXT RT
+us bladder,body,1.98,,us,us,76857 BLA | USBDEXT
+us carotid doppler,body,1.98,,us,us,93880
+us chest soft tissue,body,1.98,,us,us,76604 | USCHSTSEXT
+us extremity non vascular limited,body,1.98,,us,us,76882 | USEXNVALMTDEXT
+US LIVER WITH ELASTOGRAPHY,body,1.98,,us,us,USLIVELAST
+us neck,body,1.98,,us,us,76536 NECK | USNKEXT
+us nuchal translucency measurement tranabdominal or transvaginal,body,1.98,,us,us,
+US OB EV ONLY GREATER THAN 14 WEEKS,body,1.98,,us,us,76817 EV OVER 14W
+us ob ev only less than 14 weeks,body,1.98,,us,us,76817 UNDER 14W
+us ob follow-up greater than 14 weeks per fetus,body,1.98,,us,us,
+us ob follow-up greater than 14 weeks transabdominal,body,1.98,,us,us,76816
+us ob greater than 14 weeks,body,1.98,,us,us,76805 TA
+us ob greater than 14 weeks transabdominal,body,1.98,,us,us,
+US OB LESS THAN 14 WEEKS BIOM TRANSABDOMINAL,body,1.98,,us,us,76801 BIOM
+US OB LESS THAN 14 WEEKS BIOM TRANSVAGINAL,body,1.98,,us,us,76817 BIOM
+us ob less than 14 weeks transabdominal,body,1.98,,us,us,76801
+us ob less than 14 weeks transabdominal and transvaginal,body,1.98,,us,us,USOBTATVL14
+us ob less than 14 weeks transvaginal,body,1.98,,us,us,USOBTVL14
+us ob less than 14 weeks w/ ev,body,1.98,,us,us,76801 WEV
+US OB LESS THAN 14 WEEKS W/EV BIOM,body,1.98,,us,us,76801 W/EV BIOM
+us ob less than 14 weeks w/o ev,body,1.98,,us,us,
+US OB LIMITED,body,1.98,,us,us,
+US OB MULTIPLE GESTATIONS GREATER THAN 14 WEEKS,body,1.98,,us,us,
+US OB MULTIPLE GESTATIONS LESS THAN 14 WEEKS BIOM TRANSABDOMINAL,body,1.98,,us,us,76801 MULTI BIOM
+US OB MULTIPLE GESTATIONS LESS THAN 14 WEEKS TRANSABDOMINAL,body,1.98,,us,us,76801 MULTI
+us pelvic complete male,body,1.98,,us,us,76856 MALE
+us pelvic complete w/ ev,body,1.98,,us,us,76856 EV
+us pelvic complete w/o ev,body,1.98,,us,us,
+us pelvic ev only,body,1.98,,us,us,76830
+us pelvic ltd/soft tissue (non ob gyn),body,1.98,,us,us,76857 PEL LTD ST | USPLLMTDSTSEXT
+us pelvic transabdominal,body,1.98,,us,us,USPLTA
+us pelvic transabdominal and transvaginal,body,1.98,,us,us,USPLTATV
+us pelvic transvaginal,body,1.98,,us,us,USPLTV
+US PELVIC/BUTTOCK SOFT TISSUE,body,1.98,,us,us,
+US PELVIS COMPLETE,body,1.98,,us,us,76856
+us renal arterial doppler limited,body,1.98,,us,us,93975
+US RENAL ARTERIES COMPLETE,body,1.98,,us,us,
+us renal bilat,body,1.98,,us,us,76770 | USBRENEXT
+US RENAL BLADDER RESEARCH MOONRISE,body,1.98,,us,us,USRESBDRENMOON
+us retroperitoneal limited,body,1.98,,us,us,
+us retroperitoneal limited/aorta,body,1.98,,us,us,76775
+us scrotum,body,1.98,,us,us,76870 | USSC
+US SCROTUM AND CONTENTS,body,1.98,,us,us,
+us thyroid,body,1.98,,us,us,76536 THY | USTHEXT
+us venous lower extremity bilat,body,1.98,,us,us,93970
+us venous lower extremity lt,body,1.98,,us,us,93971 LW LT
+us venous lower extremity rt,body,1.98,,us,us,93971 LW RT
+us venous reflux lower extremity bilat,body,1.98,,us,us,93970 MAP LW
+us venous reflux lower extremity lt,body,1.98,,us,us,93971 LW MAP LT
+us venous reflux lower extremity rt,body,1.98,,us,us,93971 LW MAP RT
+us venous upper extremity bilat,body,1.98,,us,mg,93970 UP
+us venous upper extremity lt,body,1.98,,us,mg,93971 UP LT
+us venous upper extremity rt,body,1.98,,us,us,93971 UP RT
+MG DIAG BILAT CALL BACK W/ COMP-AIDED DETECTION,breast,5.67,,mg,mg,
+MG DIAGNOSTIC BILAT W/ COMP-AIDED DETECTION,breast,5.67,,mg,mg,
+MG DIAGNOSTIC BILATERAL W/ IMPLANTS W/ CAD,breast,4.458867610440464,,mg,mg,77056 IMP
+MG DIAGNOSTIC RT W/ COMP-AIDED DETECTION,breast,4.458867610440464,,mg,mg,
+MG DIAGNOSTIC UNI LT POST-BIOPSY,breast,5.67,,mg,mg,77055 PBX LT
+MG DIAGNOSTIC UNI RT POST-BIOPSY,breast,5.67,,mg,mg,77055 PBX RT
+MG DIAGNOSTIC UNILATERAL LT CALL BACK,breast,5.67,,mg,mg,77055 CB LT
+MG DIAGNOSTIC UNILATERAL LT W/ COMPUTER-AIDED DETECTION,breast,5.67,,mg,mg,77055 LT
+MG DIAGNOSTIC UNILATERAL LT W/ IMPLANTS W/ CAD,breast,5.67,,mg,mg,77055 IMP LT
+MG DIAGNOSTIC UNILATERAL RT CALL BACK,breast,5.67,,mg,mg,77055 CB RT
+MG DIAGNOSTIC UNILATERAL RT W/ IMPLANTS W/ CAD,breast,5.67,,mg,mg,77055 IMP RT
+MG DUCTOGRAM LT,breast,,,mg,mg,77053 LT
+MG SCREEN BILAT W/ IMPLANTS W/ COMP-AIDED DETECT,breast,1.705171442481533,,mg,mg,
+MG SCREENING BILAT W/ COMPUTER-AIDED DETECTION,breast,2.73,,mg,mg,77057
+MG SCREENING UNI LT W/ COMPUTER-AIDED DETECTION,breast,1.705171442481533,,mg,mg,77057 LT
+MG SCREENING UNI RT W/ COMPUTER-AIDED DETECTION,breast,1.705171442481533,,mg,mg,
+MG STEREOTACTIC BIOPSY CONSULTATION LOW COMPLEXITY,breast,25,,mg,mg,99242 ST BX
+MG STEREOTACTIC BREAST BIOPSY LT,breast,35,,mg,mg,19081 LT
+MG STEREOTACTIC BREAST BIOPSY MULTI LESION LT,breast,35,,mg,mg,19081 MULTI LT
+MG STEREOTACTIC BREAST BIOPSY MULTI LESION RT,breast,35,,mg,mg,19081 MULTI RT
+MG STEREOTACTIC BREAST BIOPSY RT,breast,35,,mg,mg,19081 RT
+MG TOMO DIAGNOSTIC BILATERAL CALLBACK W/COMPUTER AIDED DETECTION,breast,5.673753071110593,,mg,mg,77062 CB
+MG TOMO DIAGNOSTIC LT CALLBACK W/COMPUTER AIDED DETECTION,breast,5.673753071110593,,mg,mg,77061 CB LT
+MG TOMO DIAGNOSTIC RT CALLBACK W/COMPUTER AIDED DETECTION,breast,5.673753071110593,,mg,mg,77061 CB RT
+MG TOMO SCREENING BILAT W/ IMPLANTS W/ COMPUTER-AIDED DETECTION,breast,2.73,,mg,mg,77063 TOMO IMP
+MG TOMO SCREENING UNI LT W/ IMPLANT W/ COMPUTER-AIDED DETECTION,breast,2.73,,mg,mg,77063 LT 3D IMP
+MG TOMO SCREENING UNI RT W/ IMPLANT W/ COMPUTER-AIDED DETECTION,breast,2.73,,mg,mg,77063 RT 3D IMP
+MG TOMOSYNTHESIS DIAGNOSTIC BILAT W/ COMPUTER-AIDED DETECTION,breast,5.673753071110593,,mg,mg,77062
+MG TOMOSYNTHESIS DIAGNOSTIC LT W/ COMPUTER-AIDED DETECTION,breast,5.673753071110593,,mg,mg,77061 LT
+MG TOMOSYNTHESIS DIAGNOSTIC RT W/ COMPUTER-AIDED DETECTION,breast,5.673753071110593,,mg,mg,77061 RT
+MG TOMOSYNTHESIS DIAGNOSTIC W/ IMPLANTS BILAT W/ CAD,breast,5.673753071110593,,mg,mg,77062 IMP
+MG TOMOSYNTHESIS DIAGNOSTIC W/ IMPLANTS LT W/ CAD,breast,5.673753071110593,,mg,mg,77061 IMP LT
+MG TOMOSYNTHESIS DIAGNOSTIC W/ IMPLANTS RT W/CAD,breast,5.673753071110593,,mg,mg,77061 IMP RT
+MG TOMOSYNTHESIS SCREENING BILAT W/ COMPUTER-AIDED DETECTION,breast,2.725157321627511,,mg,mg,77063 SCRN
+MG TOMOSYNTHESIS SCREENING UNI LT W/ COMPUTER-AIDED DETECTION,breast,2.725157321627511,,mg,us,77063 LT 3D
+MG TOMOSYNTHESIS SCREENING UNI RT W/ COMPUTER-AIDED DETECTION,breast,2.725157321627511,,mg,xr,77063 RT 3D
+mr breast bilat implants w/o contrast,breast,6.91,,mr,mr,77047 IMP WO | 77059 IMP WO
+mr breast bilat implants w/wo contrast,breast,10.32,,mr,mr,77059 IMP WWO
+mr breast bilat w/wo contrast,breast,10.32,,mr,mr,77059 WWO
+mr breast biopsy lt w/ needle placement,breast,5.69,,mr,mr,19085 BX LT
+MR BREAST BIOPSY RT W/ NEEDLE PLACEMENT,breast,5.69,,mr,mr,19085 BX RT
+MR BREAST LT W/O CONTRAST,breast,6.91,,mr,mr,
+MR BREAST LT W/WO CONTRAST,breast,10.32,,mr,mr,77058 LT WWO
+MR BREAST RT W/WO CONTRAST,breast,10.32,,mr,mr,77058 RT WWO
+mr diagnostic breast bilat implants w/wo contrast,breast,10.32,,mr,mr,MRBRBDIIMPWWO
+mr diagnostic breast bilat w/wo contrast,breast,10.32,,mr,mr,MRBRBDIWWO
+mr screening breast bilat implants w/o contrast,breast,5.69,,mr,mr,MRBRBSIMPWO
+mr screening breast bilat w/wo contrast,breast,10.23,,mr,mr,MRBRBSWWO
+US BIOPSY BREAST LT,breast,25,,us,us,19083 LT
+US BIOPSY BREAST LT MULTI LESIONS,breast,25,,us,us,19084 LT
+US BIOPSY BREAST RT,breast,25,,us,us,19083 RT
+US BIOPSY BREAST RT MULTI LESIONS,breast,25,,us,us,19084 RT
+US BREAST BILATERAL CALL BACK LIMITED,breast,3.3,,us,us,76642 CB BIL LMTD | USBRBCBLA
+US BREAST BILATERAL COMPLETE,breast,3.3,,us,us,76641 BIL COMP | USBRBCA
+US BREAST BILATERAL LIMITED,breast,3.3,,us,us,76642 BIL LMTD | USBRBLA
+US BREAST CYST ASPIRATION LEFT,breast,25,,us,us,76942 US BR CYST ASP LT
+US BREAST CYST ASPIRATION RIGHT,breast,25,,us,us,76942 US BR CYST ASP RT
+US BREAST LT CALL BACK LIMITED,breast,3.3,,us,us,76642 CB LT LMTD | USBRLCBLA
+US BREAST LT COMPLETE,breast,3.3,,us,us,76641 LT COMP | USBRLCA
+US BREAST LT LIMITED,breast,3.3,,us,us,76642 LT LMTD | USBRLLA
+US BREAST RT CALL BACK LIMITED,breast,3.3,,us,us,76642 CB RT LMTD | USBRRCBLA
+US BREAST RT COMPLETE,breast,3.3,,us,us,76641 RT COMP | USBRRCA
+US BREAST RT LIMITED,breast,3.3,,us,us,76642 RT LMTD | USBRRLA
+US BREAST SCREENING BIL COMPLETE,breast,3.3,,us,us,USBRBSCOMP
+US BREAST SCREENING LT COMPLETE,breast,3.3,,us,us,USBRLSCOMP
+US BREAST SCREENING RT COMPLETE,breast,3.3,,us,us,USBRRSCOMP
+ct abdomen w/wo contrast pelvis w/ contrast - adrenal protocol,cap,8.44,,ct,ct,74178 ADRENAL
+cta chest/abdomen with iv contrast,cap,8.07,,cta,xx,71275 ABD
+cta chest/abdomen/pelvis w/ runoff,cap,9.83,,cta,xx,71275 CAP RUNOFF
+cr chest 1v,chest,1,,cr,xr,71010
+cr chest 2v,chest,1,,cr,xr,71020
+cr chest 2v w/ apical lordotic,chest,1,,cr,xr,71021
+cr chest 2v w/ obliques,chest,1,,cr,xr,71022
+cr chest complete minimum 4v,chest,1,,cr,xr,71030
+cr ribs  minimum 2v rt w/ chest 1v,chest,1,,cr,xr,71101 RT
+cr ribs bilat minimum 3v w/ chest 1v,chest,1,,cr,xr,71111
+cr ribs minimium 2v rt w/ chest 1v,chest,1,,cr,xr,
+cr ribs minimum 2v lt w/ chest 1v,chest,1,,cr,xr,71101 LT
+ct cacs coronary ca sc,chest,5.91,,ct,xx,
+ct cacs coronary ca score,chest,5.91,,ct,xx,75571
+ct chest hi resolution,chest,5.91,,ct,ct,
+ct chest hi resolution w/o contrast,chest,5.91,,ct,ct,71250 CH HI WO
+ct chest ion w/ contrast,chest,8.07,,ct,ct,CTCHESTIONW
+ct chest ion w/o contrast,chest,5.91,,ct,ct,CTCHESTIONWO
+ct chest low dose screening w/o,chest,5.91,,ct,ct,71271 CH LD WO
+ct chest low dose screening w/o contrast,chest,5.91,,ct,ct,
+ct chest monarch/superdimension w/ contrast,chest,8.07,,ct,ct,CTCHMNSDW
+ct chest monarch/superdimension w/o contrast,chest,5.91,,ct,ct,CTCHMNSDWO
+ct chest w/ contrast,chest,8.07,,ct,ct,71260
+ct chest w/o contrast,chest,5.91,,ct,ct,71250
+ct lung cancer screening w/o,chest,6.43,,ct,ct,CTLCSWO
+cta chest with contrast,chest,8.33,,cta,xx,71275
+mr chest brachial plexus w/wo contrast,chest,5.69,,mr,mr,71552 BRACH PL
+mra chest thoracic outlet protocol w/ and w/o contrast,chest,5.69,,mr,mr,
+mra chest w/ and w/o contrast,chest,5.69,,mr,mr,
+MRA CHEST W/WO CONTRAST,chest,5.69,,mr,mr,71555
+dexa bone density study,dexa,0.89,,dexa,dexa,77080
+dexa bone density study radius,dexa,0.89,,dexa,dexa,77081 | 77081 RESEARCH
+DEXA BONE DENSITY STUDY RESEARCH,dexa,0.89,,dexa,dexa,77080 RESEARCH
+dexa pediatric bone density study,dexa,0.89,,dexa,dexa,77080 PED
+DEXA RE-IMAGE PARTIAL,dexa,0.89182283746183,,dexa,dexa,
+cr acromioclavicular joints bilat,msk,1,,cr,xr,73050
+cr ankle 2v bil,msk,1,,cr,xr,73600 BIL
+cr ankle 2v lt,msk,1,,cr,xr,73600 LT
+cr ankle 2v rt,msk,1,,cr,xr,73600 RT
+cr ankle complete 3v bilat,msk,1,,cr,xr,73610 BIL
+cr ankle complete 3v lt,msk,1,,cr,xr,73610 LT
+cr ankle complete 3v rt,msk,1,,cr,xr,73610 RT
+cr bone age study,msk,1,,cr,xr,77072
+cr bone survey adult,msk,1,,cr,xr,77075
+CR CERVICAL SPINE 1V,msk,1,,cr,xr,72020 CS
+cr clavicle complete bilat,msk,1,,cr,xr,73000 BIL
+cr clavicle complete lt,msk,1,,cr,xr,73000 LT
+cr clavicle complete rt,msk,1,,cr,xr,73000 RT
+cr elbow 2v bilat,msk,1,,cr,xr,73070 BIL
+cr elbow 2v lt,msk,1,,cr,xr,73070 LT
+cr elbow 2v rt,msk,1,,cr,xr,73070 RT
+cr elbow complete minimum 3v bilat,msk,1,,cr,xr,73080 BIL
+cr elbow complete minimum 3v lt,msk,1,,cr,xr,73080 LT
+cr elbow complete minimum 3v rt,msk,1,,cr,xr,73080 RT
+cr femur 2v bilat,msk,1,,cr,xr,73550 BIL
+cr femur 2v lt,msk,1,,cr,xr,73550 LT
+cr femur 2v rt,msk,1,,cr,xr,73550 RT
+cr finger minimum 2v lt,msk,1,,cr,xr,73140 LT
+cr finger minimum 2v rt,msk,1,,cr,xr,73140 RT
+cr fingers minimum 2v bilat,msk,1,,cr,xr,73140 BIL
+cr foot 2v bilat,msk,1,,cr,xr,73620 BIL
+cr foot 2v lt,msk,1,,cr,xr,73620 LT
+cr foot 2v rt,msk,1,,cr,xr,73620 RT
+cr foot complete minimum 3v bilat,msk,1,,cr,xr,73630 BIL
+cr foot complete minimum 3v lt,msk,1,,cr,xr,73630 LT
+cr foot complete minimum 3v rt,msk,1,,cr,xr,73630 RT
+cr forearm 2v bilat,msk,1,,cr,xr,73090 BIL
+cr forearm 2v lt,msk,1,,cr,xr,73090 LT
+cr forearm 2v rt,msk,1,,cr,xr,73090 RT
+cr hand 2v bil,msk,1,,cr,xr,73120 BIL
+cr hand 2v lt,msk,1,,cr,xr,73120 LT
+cr hand 2v rt,msk,1,,cr,xr,73120 RT
+cr hand minimum 3v bilat,msk,1,,cr,xr,73130 BIL
+cr hand minimum 3v lt,msk,1,,cr,xr,73130 LT
+cr hand minimum 3v rt,msk,1,,cr,xr,73130 RT
+cr heel minimum 2v bilat,msk,1,,cr,xr,73650 BIL
+cr heel minimum 2v lt,msk,1,,cr,xr,73650 LT
+cr heel minimum 2v rt,msk,1,,cr,xr,73650 RT
+cr hip 1v lt,msk,1,,cr,xr,73500 LT
+cr hip 1v rt,msk,1,,cr,xr,73500 RT
+cr hip bilat minimum 2v w/ pelvis,msk,1,,cr,xr,73520 | CRPLHPB2V
+cr hip complete minimum 2v lt,msk,1,,cr,xr,73510 LT | CRHPLCOMP2V
+cr hip complete minimum 2v rt,msk,1,,cr,xr,73510 RT | CRHPRCOMP2V
+CR HUMERUS MINIMUM 2V BILAT,msk,1,,cr,xr,73060 BIL
+cr humerus minimum 2v lt,msk,1,,cr,xr,73060 LT
+cr humerus minimum 2v rt,msk,1,,cr,xr,73060 RT
+cr knee 1v/2v bilat,msk,1,,cr,xr,73560 BIL
+cr knee 1v/2v lt,msk,1,,cr,xr,73560 LT
+cr knee 1v/2v rt,msk,1,,cr,xr,73560 RT
+cr knee 3v bil,msk,1,,cr,xr,73562 BIL
+cr knee 3v lt,msk,1,,cr,xr,73562 LT
+cr knee 3v rt,msk,1,,cr,xr,73562 RT
+cr knee complete minimum 4v bilat,msk,1,,cr,xr,73564 BIL
+cr knee complete minimum 4v lt,msk,1,,cr,xr,73564 LT
+cr knee complete minimum 4v rt,msk,1,,cr,xr,73564 RT
+CR LUMBAR SPINE 1V RESEARCH,msk,1,,cr,xr,CRRESLS1V
+CR MANDIBLE PARTIAL LESS THAN 4V LT,msk,1,,cr,xr,70100 LT
+CR MANDIBLE PARTIAL LESS THAN 4V RT,msk,1,,cr,xr,70100 RT
+CR MASTOID COMPLETE MIMIMUM 3V LT,msk,1,,cr,xr,70130 LT
+CR MASTOID COMPLETE MINIMUM 3V PER SIDE BILAT,msk,1,,cr,xr,70130 BILAT
+CR MASTOID COMPLETE MINIMUM 3V RT,msk,1,,cr,xr,70130 RT
+CR ORBIT COMPLETE MINIMUM 4V LT,msk,1,,cr,xr,70200 LT
+CR ORBIT COMPLETE MINIMUM 4V RT,msk,1,,cr,xr,70200 RT
+cr patella 3v bilat,msk,1,,cr,xr,73562 PAT BIL
+cr patella 3v lt,msk,1,,cr,xr,73562 PAT LT
+cr patella 3v rt,msk,1,,cr,xr,73562 PAT RT
+cr pelvis 1v/2v,msk,1,,cr,xr,72170
+cr pelvis complete minimum 3v,msk,1,,cr,xr,72190
+cr pelvis/hip child minimum 2v bilat,msk,1,,cr,xr,73540 BILAT | CRPLHPB2VCH
+CR PELVIS/HIP CHILD MINIMUM 2V LT,msk,1,,cr,xr,CRPLHPL2VCH
+CR PELVIS/HIP CHILD MINIMUM 2V RT,msk,1,,cr,xr,73540 RT | CRPLHPR2VCH
+CR RE-IMAGE COMPLETE,msk,1,,cr,xr,120
+CR RE-IMAGE PARTIAL,msk,0.89182283746183,,cr,xr,
+CR RESEARCH SACRUM 1V LAT,msk,1,,cr,xr,CRSACRES1V
+cr ribs 2v lt,msk,1,,cr,xr,71100 LT
+cr ribs 2v rt,msk,1,,cr,xr,71100 RT
+cr ribs 3v bilat,msk,1,,cr,xr,71110
+cr sacroiliac joints minimum 3v,msk,1,,cr,xr,72202
+cr sacrum and coccyx minimum 2v,msk,1,,cr,xr,72220
+CR SCAPULA COMPLETE BILAT,msk,1,,cr,xr,73010 BIL
+cr scapula complete lt,msk,1,,cr,xr,73010 LT
+cr scapula complete rt,msk,1,,cr,xr,73010 RT
+cr scoliosis thoracolumbar standing only,msk,1,,cr,xr,72069
+cr scoliosis thoracolumbar upright 2/3 v,msk,1,,cr,xr,72083
+cr shoulder 1v bilat,msk,1,,cr,xr,73020 BIL
+cr shoulder 1v lt,msk,1,,cr,xr,73020 LT
+cr shoulder 1v rt,msk,1,,cr,xr,73020 RT
+cr shoulder complete minimum 2v bilat,msk,1,,cr,xr,73030 BIL
+cr shoulder complete minimum 2v lt,msk,1,,cr,xr,73030 LT
+cr shoulder complete minimum 2v rt,msk,1,,cr,xr,73030 RT
+cr sinus complete minimum 3v,msk,1,,cr,xr,70220
+cr sinus less than 3v,msk,1,,cr,xr,70210
+cr skull complete minimum 4v,msk,1,,cr,xr,70260
+cr skull less than 4v,msk,1,,cr,xr,70250
+cr sternoclavicular joint minimum 2v bil,msk,1,,cr,xr,71130 BIL
+CR STERNOCLAVICULAR JOINT MINIMUM 2V LT,msk,1,,cr,xr,71130 LT
+CR STERNOCLAVICULAR JOINT MINIMUM 2V RT,msk,1,,cr,xr,71130 RT
+cr sternum minimum 2v,msk,1,,cr,xr,71120
+CR THORACIC SPINE 1V RESEARCH,msk,1,,cr,xr,CRRESTS1V
+cr tibia/fibula 2v bilat,msk,1,,cr,xr,73590 BIL
+cr tibia/fibula 2v lt,msk,1,,cr,xr,73590 LT
+cr tibia/fibula 2v rt,msk,1,,cr,xr,73590 RT
+cr toe minimum 2v lt,msk,1,,cr,xr,73660 LT
+cr toe minimum 2v rt,msk,1,,cr,xr,73660 RT
+cr wrist 2v bilat,msk,1,,cr,xr,73100 BIL
+cr wrist 2v lt,msk,1,,cr,xr,73100 LT
+cr wrist 2v rt,msk,1,,cr,xr,73100 RT
+cr wrist complete minimum 3v bilat,msk,1,,cr,xr,73110 BIL
+cr wrist complete minimum 3v lt,msk,1,,cr,xr,73110 LT
+cr wrist complete minimum 3v rt,msk,1,,cr,xr,73110 RT
+CT ANKLE AND FOOT LT W/O CONTRAST,msk,5.07,,ct,ct,CTANKFTLWO
+CT ANKLE AND FOOT RT W/O CONTRAST,msk,5.07,,ct,ct,CTANKFTRWO
+ct ankle lt w/ contrast,msk,5.07,,ct,ct,73701 ANKLE LT
+ct ankle lt w/o contrast,msk,5.07,,ct,ct,73700 ANKLE LT
+ct ankle lt w/o contrast w/ 3d,msk,5.07,,ct,ct,73700 ANKL LT 3D
+ct ankle rt w/ contrast,msk,5.07,,ct,ct,73701 ANKLE RT
+ct ankle rt w/o contrast,msk,5.07,,ct,ct,73700 ANKLE RT
+ct ankle rt w/o contrast w/ 3d,msk,5.07,,ct,ct,73700 ANKL RT 3D
+ct ankle surgical planning lt w/o contrast,msk,5.07,,ct,ct,73700 ANK SG LT
+ct ankle surgical planning rt w/o contrast,msk,5.07,,ct,ct,73700 ANK SG RT
+ct bone mineral density study,msk,5.07,,ct,ct,77078
+ct bony pelvis w/o contrast,msk,5.07,,ct,ct,72192 BONY
+ct bony pelvis w/o contrast w/ 3d,msk,5.07,,ct,ct,72192 BONY 3D
+CT CLAVICLE W/O CONTRAST,msk,5.07,,ct,ct,73200 CL
+CT CLAVICLE W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,
+CT ELBOW LT W/ CONTRAST,msk,5.07,,ct,ct,73201 ELB LT
+ct elbow lt w/o contrast,msk,5.07,,ct,ct,73200 ELBOW LT
+CT ELBOW LT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73200 ELBW LT 3D
+CT ELBOW RT W/ CONTRAST,msk,5.07,,ct,ct,73201 ELB RT
+ct elbow rt w/o contrast,msk,5.07,,ct,ct,73200 ELBOW RT
+CT ELBOW RT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73200 ELBW RT 3D
+CT FEMORAL ANTEVERSION,msk,5.07,,ct,ct,CTFEMLAV
+CT FEMUR LT W/ CONTRAST,msk,5.07,,ct,ct,73701 FEMUR LT
+ct femur lt w/o contrast,msk,5.07,,ct,ct,73700 FEMUR LT
+CT FEMUR LT W/WO CONTRAST,msk,5.07,,ct,ct,73702 FEMUR LT
+CT FEMUR RT W/ CONTRAST,msk,5.07,,ct,ct,73701 FEMUR RT
+ct femur rt w/o contrast,msk,5.07,,ct,ct,73700 FEMUR RT
+CT FEMUR RT W/WO CONTRAST,msk,5.07,,ct,ct,73702 FEMUR RT
+ct foot lt w/ contrast,msk,5.07,,ct,ct,73701 FOOT LT
+ct foot lt w/o contrast,msk,5.07,,ct,ct,73700 FOOT LT
+CT FOOT LT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73700 FOOT LT 3D
+CT FOOT LT W/WO CONTRAST,msk,5.07,,ct,ct,73702 FOOT LT
+ct foot rt w/ contrast,msk,5.07,,ct,ct,73701 FOOT RT
+ct foot rt w/o contrast,msk,5.07,,ct,ct,73700 FOOT RT
+CT FOOT RT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73700 FOOT RT 3D
+CT FOOT RT W/WO CONTRAST,msk,5.07,,ct,ct,73702 FOOT RT
+CT FOREARM LT W/O CONTRAST,msk,5.07,,ct,ct,73200 FOREARM LT
+CT FOREARM LT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73200 4ARM LT 3D
+ct forearm rt w/ contrast,msk,5.07,,ct,ct,73201 FOREARM RT
+CT FOREARM RT W/O CONTRAST,msk,5.07,,ct,ct,73200 FOREARM RT
+CT FOREARM RT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73200 4ARM RT 3D
+CT HAND LT W/ CONTRAST,msk,5.07,,ct,ct,73201 HAND LT
+ct hand lt w/o contrast,msk,5.07,,ct,ct,73200 HAND LT
+ct hand lt w/o contrast w/ 3d,msk,5.07,,ct,ct,73200 HAND LT 3D
+CT HAND LT W/WO CONTRAST,msk,5.07,,ct,ct,73202 HAND LT
+CT HAND RT W/CONTRAST,msk,5.07,,ct,ct,73201 HAND RT
+ct hand rt w/o contrast,msk,5.07,,ct,ct,73200 HAND RT
+CT HAND RT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73200 HAND RT 3D
+CT HIP LT W/ CONTRAST,msk,5.07,,ct,ct,73701 HIP LT
+ct hip lt w/o contrast,msk,5.07,,ct,ct,73700 HIP LT
+ct hip lt w/o contrast w/ 3d,msk,5.07,,ct,ct,73700 HIP LT 3D
+CT HIP LT W/WO CONTRAST,msk,5.07,,ct,ct,
+CT HIP RT W/ CONTRAST,msk,5.07,,ct,ct,73701 HIP RT
+ct hip rt w/o contrast,msk,5.07,,ct,ct,73700 HIP RT
+ct hip rt w/o contrast w/ 3d,msk,5.07,,ct,ct,73700 HIP RT 3D
+ct hip surgical planning lt w/o contrast,msk,5.07,,ct,ct,CTHPLSPWO
+ct hip surgical planning rt w/o contrast,msk,5.07,,ct,ct,CTHPRSPWO
+CT HUMERUS LT W/ CONTRAST,msk,5.07,,ct,ct,
+ct humerus lt w/o contrast,msk,5.07,,ct,ct,73200 HUMERUS LT
+CT HUMERUS LT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73200 HUMR LT 3D
+CT HUMERUS LT W/WO CONTRAST,msk,5.07,,ct,ct,73202 HUMERUS LT
+ct humerus rt w/ contrast,msk,5.07,,ct,ct,73201 HUMERUS RT
+ct humerus rt w/o contrast,msk,5.07,,ct,ct,73200 HUMERUS RT
+CT HUMERUS RT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73200 HUMR RT 3D
+CT HUMERUS RT W/WO CONTRAST,msk,5.07,,ct,ct,73202 HUMERUS RT
+CT KNEE LT W/ CONTRAST,msk,5.07,,ct,ct,73701 KNEE LT
+ct knee lt w/o contrast,msk,5.07,,ct,ct,73700 KNEE LT
+ct knee lt w/o contrast w/ 3d,msk,5.07,,ct,ct,73700 KNEE LT 3D
+ct knee lt w/wo contrast,msk,5.07,,ct,ct,73702 KNEE LT
+CT KNEE RT W/ CONTRAST,msk,5.07,,ct,ct,73701 KNEE RT
+ct knee rt w/o contrast,msk,5.07,,ct,ct,73700 KNEE RT
+ct knee rt w/o contrast w/ 3d,msk,5.07,,ct,ct,73700 KNEE RT 3D
+CT KNEE RT W/WO CONTRAST,msk,5.07,,ct,ct,73702 KNEE RT
+ct knee surgical planning lt w/o contrast,msk,5.07,,ct,ct,73700 KNEE SG LT
+ct knee surgical planning mako lt w/o contrast,msk,5.07,,ct,ct,73700 KNEE MK LT
+ct knee surgical planning mako rt w/o contrast,msk,5.07,,ct,ct,73700 KNEE MK RT
+ct knee surgical planning rt w/o contrast,msk,5.07,,ct,ct,73700 KNEE SG RT
+ct leg length scanogram,msk,5.07,,ct,ct,77073
+ct research sunrise 3 w/,msk,6.43,,ct,ct,CTRESSR3W
+ct sacrum/coccyx w/o contrast,msk,6.43,,ct,ct,72192 SAC COC
+CT SACRUM/COCCYX W/O CONTRAST W/ 3D,msk,6.43,,ct,ct,72192 SAC COC 3D
+CT SCAPULA/SHOULDER RT W/WO CONTRAST,msk,5.07,,ct,ct,73202 SC SHLD RT
+CT SHOULDER LT W/ CONTRAST,msk,5.07,,ct,ct,73201 SHLDR LT
+ct shoulder lt w/o contrast,msk,5.07,,ct,ct,73200 SHLDER LT
+ct shoulder lt w/o contrast w/ 3d,msk,5.07,,ct,ct,73200 SHLD LT 3D
+ct shoulder rt w/ contrast,msk,5.07,,ct,ct,73201 SHLDR RT
+ct shoulder rt w/o contrast,msk,5.07,,ct,ct,73200 SHLDER RT
+ct shoulder rt w/o contrast w/ 3d,msk,5.07,,ct,ct,73200 SHLD RT 3D
+ct shoulder surgical planning lt w/o contrast,msk,5.07,,ct,ct,73200 SHDR SG LT
+CT SHOULDER SURGICAL PLANNING LT W/O CONTRAST 3D,msk,5.07,,ct,ct,SHLDSGLT3D
+ct shoulder surgical planning rt w/o contrast,msk,5.07,,ct,ct,73200 SHDR SG RT
+CT SHOULDER SURGICAL PLANNING RT W/O CONTRAST 3D,msk,5.07,,ct,ct,SHLDSGRT3D
+CT STERNOCLAVICULAR JOINTS W/O CONTRAST,msk,5.07,,ct,ct,73200 SCJ
+ct tibia/fibula lt w/ contrast,msk,5.07,,ct,ct,73701 TIBFIB LT
+ct tibia/fibula lt w/o contrast,msk,5.07,,ct,ct,73700 TIBFIB LT
+CT TIBIA/FIBULA LT W/O CONTRAST W/ 3D,msk,5.07,,ct,ct,73700 TBFB LT 3D
+CT TIBIA/FIBULA LT W/WO CONTRAST,msk,5.07,,ct,ct,73702 TIBFIB LT
+ct tibia/fibula rt w/ contrast,msk,5.07,,ct,ct,73701 TIBFIB RT
+ct tibia/fibula rt w/o contrast,msk,5.07,,ct,ct,73700 TIBFIB RT
+CT TIBIA/FIBULA RT W/WO CONTRAST,msk,5.07,,ct,ct,73702 TIBFIB RT
+CT WRIST LT W/ CONTRAST,msk,5.07,,ct,ct,73201 WRIST LT
+ct wrist lt w/o contrast,msk,5.07,,ct,ct,73200 WRIST LT
+ct wrist lt w/o contrast w/ 3d,msk,5.07,,ct,ct,73200 WRST LT 3D
+CT WRIST LT W/WO CONTRAST,msk,5.07,,ct,ct,73202 WRIST LT
+ct wrist rt w/o contrast,msk,5.07,,ct,ct,73200 WRIST RT
+ct wrist rt w/o contrast w/ 3d,msk,5.07,,ct,ct,73200 WRST RT 3D
+CT WRIST RT W/WO CONTRAST,msk,5.07,,ct,ct,73202 WRIST RT
+CTA LOWER EXTREMITY LT WITH IV CONTRAST,msk,6.43,,ct,ct,73706 LT
+CTA LOWER EXTREMITY RT WITH IV CONTRAST,msk,6.43,,ct,ct,73706 RT
+cta upper extremity lt with iv contrast,msk,6.43,,cta,ct,73206 LT
+cta upper extremity rt with iv contrast,msk,6.43,,cta,ct,73206 RT
+mr ankle lt w/o contrast,msk,4.88,,mr,mr,73721 ANKLE LT
+mr ankle lt w/wo contrast,msk,8.08,,mr,mr,73723 ANKLE LT
+mr ankle rt w/o contrast,msk,4.88,,mr,mr,73721 ANKLE RT
+mr ankle rt w/wo contrast,msk,8.08,,mr,mr,73723 ANKLE RT
+mr arthrogram ankle lt,msk,7.67,,mr,,73722 ART ANK LT
+mr arthrogram ankle rt,msk,7.67,,mr,,73722 ART ANK RT
+mr arthrogram elbow lt,msk,7.67,,mr,,73222 ART ELB LT
+mr arthrogram elbow rt,msk,7.67,,mr,,73222 ART ELB RT
+MR ARTHROGRAM HAND LT,msk,7.67,,mr,,
+MR ARTHROGRAM HAND RT,msk,7.67,,mr,,
+mr arthrogram hip lt,msk,7.67,,mr,,73722 ART HIP LT
+mr arthrogram hip rt,msk,7.67,,mr,,73722 ART HIP RT
+mr arthrogram knee lt,msk,7.67,,mr,,73722 ART KN LT
+mr arthrogram knee rt,msk,7.67,,mr,,73722 ART KN RT
+mr arthrogram shoulder lt,msk,7.67,,mr,,73222 ART SHD LT
+mr arthrogram shoulder rt,msk,7.67,,mr,,73222 ART SHD RT
+mr arthrogram wrist lt,msk,7.67,,mr,,73222 ART WR LT
+mr arthrogram wrist rt,msk,7.67,,mr,,73222 ART WR RT
+mr elbow lt w/o contrast,msk,4.88,,mr,mr,73221 ELBOW LT
+mr elbow lt w/wo contrast,msk,8.08,,mr,mr,73223 ELBOW LT
+MR ELBOW RT W/ CONTRAST,msk,4.88,,mr,mr,73222 ELBOW RT
+mr elbow rt w/o contrast,msk,4.88,,mr,mr,73221 ELBOW RT
+mr elbow rt w/wo contrast,msk,8.08,,mr,mr,73223 ELBOW RT
+mr femur bilat w/o contrast,msk,9.76,,mr,mr,73718 FEMUR BIL
+mr femur bilat w/wo contrast,msk,16.16,,mr,mr,73720 FEMUR BIL
+mr femur lt w/o contrast,msk,4.88,,mr,mr,73718 FEMUR LT
+mr femur lt w/wo contrast,msk,8.08,,mr,mr,73720 FEMUR LT
+MR FEMUR RT W/ CONTRAST,msk,4.88,,mr,mr,73719 FEMUR RT
+mr femur rt w/o contrast,msk,4.88,,mr,mr,73718 FEMUR RT
+mr femur rt w/wo contrast,msk,8.08,,mr,mr,73720 FEMUR RT
+MR FOOT BILAT W/WO CONTRAST,msk,16.16,,mr,mr,73720 FOOT BIL
+mr foot lt w/o contrast,msk,4.88,,mr,mr,73718 FOOT LT
+mr foot lt w/wo contrast,msk,8.08,,mr,mr,73720 FOOT LT
+MR FOOT RT W/ CONTRAST,msk,4.88,,mr,mr,73719 FOOT RT
+mr foot rt w/o contrast,msk,4.88,,mr,mr,73718 FOOT RT
+mr foot rt w/wo contrast,msk,8.08,,mr,mr,73720 FOOT RT
+mr forearm lt w/o contrast,msk,4.88,,mr,mr,73218 FOREARM LT
+mr forearm lt w/wo contrast,msk,8.08,,mr,mr,73220 FOREARM LT
+mr forearm rt w/o contrast,msk,4.88,,mr,mr,73218 FOREARM RT
+mr forearm rt w/wo contrast,msk,8.08,,mr,mr,73220 FOREARM RT
+mr hand lt w/o contrast,msk,4.88,,mr,mr,73218 HAND LT
+mr hand lt w/wo contrast,msk,8.08,,mr,mr,73220 HAND LT
+MR HAND RT W/ CONTRAST,msk,4.88,,mr,mr,73219 HAND RT
+mr hand rt w/o contrast,msk,4.88,,mr,mr,73218 HAND RT
+mr hand rt w/wo contrast,msk,8.08,,mr,mr,73220 HAND RT
+mr hindfoot lt w/o contrast,msk,4.88,,mr,mr,MRHFTLWO
+mr hindfoot lt w/wo contrast,msk,8.08,,mr,mr,MRHFTLWWO
+mr hindfoot rt w/o contrast,msk,4.88,,mr,mr,MRHFTRWO
+mr hindfoot rt w/wo contrast,msk,8.08,,mr,mr,MRHFTRWWO
+mr hip bilat w/o contrast,msk,9.76,,mr,mr,73721 HIP BIL
+mr hip bilat w/wo contrast,msk,16.16,,mr,mr,73723 HIP BIL
+MR HIP LT W/ CONTRAST,msk,4.88,,mr,mr,73722 HIP LT
+mr hip lt w/o contrast,msk,4.88,,mr,mr,73721 HIP LT
+mr hip lt w/wo contrast,msk,8.08,,mr,mr,73723 HIP LT
+mr hip rt w contrast,msk,4.88,,mr,mr,
+MR HIP RT W/ CONTRAST,msk,4.88,,mr,mr,73722 HIP RT
+mr hip rt w/o contrast,msk,4.88,,mr,mr,73721 HIP RT
+mr hip rt w/wo contrast,msk,8.08,,mr,mr,73723 HIP RT
+MR HIP W/O CONTRAST - MARS PROTOCOL,msk,4.88,,mr,mr,
+MR HUMERUS LT W/ CONTRAST,msk,4.88,,mr,mr,73219 HUMERUS LT
+mr humerus lt w/o contrast,msk,4.88,,mr,mr,73218 HUMERUS LT
+mr humerus lt w/wo contrast,msk,8.08,,mr,mr,73220 HUMERUS LT
+mr humerus rt w/o contrast,msk,4.88,,mr,mr,73218 HUMERUS RT
+mr humerus rt w/wo contrast,msk,8.08,,mr,mr,73220 HUMERUS RT
+MR KNEE LT W/ CONTRAST,msk,4.88,,mr,mr,73722 KNEE LT
+mr knee lt w/o contrast,msk,4.88,,mr,mr,73721 KNEE LT
+mr knee lt w/wo contrast,msk,8.08,,mr,mr,73723 KNEE LT
+MR KNEE RT W/ CONTRAST,msk,4.88,,mr,mr,73722 KNEE RT
+mr knee rt w/o contrast,msk,4.88,,mr,mr,73721 KNEE RT
+mr knee rt w/wo contrast,msk,8.08,,mr,mr,73723 KNEE RT
+MR LEFT KNEE BIOMET PROTOCOL,msk,4.88,,mr,mr,73721 LEFT BIO
+MR LEFT KNEE VISIONAIRE PROTOCOL,msk,4.88,,mr,mr,73721 LEFT VIS
+MR RIGHT KNEE BIOMET PROTOCOL,msk,4.88,,mr,mr,73721 RIGHT BIO
+MR SHOULDER GIRDLE (SCAPULA AND CLAVICLE) LEFT W/WO CONTRAST,msk,8.08,,mr,mr,
+MR SHOULDER GIRDLE (SCAPULA AND CLAVICLE) RIGHT W/O CONTRAST,msk,4.88,,mr,mr,MRSHLDGIRDLERWO
+MR SHOULDER LT W/ CONTRAST,msk,4.88,,mr,mr,73222 SHLDR LT
+mr shoulder lt w/o contrast,msk,4.88,,mr,mr,73221 SHLDR LT
+mr shoulder lt w/wo contrast,msk,8.08,,mr,mr,73223 SHLDR LT
+mr shoulder rt w/ contrast,msk,4.88,,mr,mr,73222 SHLDR RT
+mr shoulder rt w/o contrast,msk,4.88,,mr,mr,73221 SHLDR RT
+mr shoulder rt w/wo contrast,msk,8.08,,mr,mr,73223 SHLDR RT
+mr tibia/fibula bilat w/o contrast,msk,9.76,,mr,mr,73718 TIBFIB BIL
+MR TIBIA/FIBULA BILAT W/WO CONTRAST,msk,16.16,,mr,mr,73720 TIBFIB BIL
+MR TIBIA/FIBULA LT W/ CONTRAST,msk,4.88,,mr,mr,73719 TIBFIB LT
+mr tibia/fibula lt w/o contrast,msk,4.88,,mr,mr,73718 TIBFIB LT
+mr tibia/fibula lt w/wo contrast,msk,8.08,,mr,mr,73720 TIBFIB LT
+MR TIBIA/FIBULA RT W/ CONTRAST,msk,4.88,,mr,mr,73719 TIBFIB RT
+mr tibia/fibula rt w/o contrast,msk,4.88,,mr,mr,73718 TIBFIB RT
+mr tibia/fibula rt w/wo contrast,msk,8.08,,mr,mr,73720 TIBFIB RT
+mr wrist lt w/o contrast,msk,4.88,,mr,mr,73221 WRIST LT
+mr wrist lt w/wo contrast,msk,8.08,,mr,mr,73223 WRIST LT
+mr wrist rt w/o contrast,msk,4.88,,mr,mr,73221 WRIST RT
+mr wrist rt w/wo contrast,msk,8.08,,mr,mr,73223 WRIST RT
+mra upper extremity rt w/ and w/o contrast,msk,5.69,,mr,mr,
+mra upper extremity rt w/wo contrast,msk,5.69,,mr,mr,73225 UE RT
+MRI CLAVICLE W/O CONTRAST,msk,4.88,,mr,mr,
+MRI FINGER/s LT W/O CONTRAST,msk,4.88,,mr,mr,
+MRI FINGER/s RT W/O CONTRAST,msk,4.88,,mr,mr,
+MRI PECTORALIS W/O CONTRAST,msk,4.88,,mr,mr,
+rf arthrogram ankle injection lt,msk,10,,rf,rf,27648 LT
+RF ARTHROGRAM ANKLE INJECTION RT,msk,10,,rf,rf,27648 RT
+RF ARTHROGRAM ELBOW INJECTION LT,msk,10,,rf,rf,24220 LT
+rf arthrogram elbow injection rt,msk,10,,rf,rf,24220 RT
+rf arthrogram hip injection lt,msk,10,,rf,rf,27093 LT
+rf arthrogram hip injection rt,msk,10,,rf,rf,27093 RT
+rf arthrogram knee injection lt,msk,10,,rf,rf,27370 LT
+rf arthrogram knee injection rt,msk,10,,rf,rf,27370 RT
+rf arthrogram shoulder injection lt,msk,10,,rf,rf,23350 LT
+rf arthrogram shoulder injection rt,msk,10,,rf,rf,23350 RT
+rf arthrogram wrist injection lt,msk,10,,rf,rf,25246 LT
+rf arthrogram wrist injection rt,msk,10,,rf,rf,25246 RT
+rf aspiration/injection foot rt,msk,10,,rf,rf,20605 FOOT RT
+rf hip steroid injection lt,msk,10,,rf,rf,20610 LT
+rf hip steroid injection rt,msk,10,,rf,rf,20610 RT
+BRAIN SPECT CERESCAN BASELINE,neuro,3.850416333069211,,nm,nm,
+cr facial bones complete minimum 3v,neuro,1,,cr,xr,70150
+cr facial bones less than 3v,neuro,1,,cr,xr,70140
+cr mandible complete minimum 4v bilat,neuro,1,,cr,xr,70110
+cr nasal bones complete minimum 3v,neuro,1,,cr,xr,70160
+cr neck for soft tissue,neuro,1,,cr,xr,70360
+cr orbit detection of foreign body,neuro,1,,cr,xr,70030 | 70030 BILAT
+cr orbits complete minimum 4v bilat,neuro,1,,cr,xr,70200 BILAT
+cr tmj bilat,neuro,1,,cr,xr,70330
+ct brain w/ contrast,neuro,6.07,,ct,ct head,70460
+ct brain w/o contrast,neuro,3.88,,ct,ct head,70450
+ct brain w/wo contrast,neuro,5.72,,ct,ct head,70470
+CT MANDIBLE DENTAL SCAN W/O CONTRAST,neuro,3.88,,ct,ct,70486 MAN DDS
+CT MAXILLA DENTAL SCAN W/O CONTRAST,neuro,3.88,,ct,ct,
+ct maxillofacial w/ contrast,neuro,6.07,,ct,ct,70487
+ct maxillofacial w/o contrast,neuro,3.88,,ct,ct,70486
+ct maxillofacial w/o contrast surgical planning,neuro,3.88,,ct,ct,70486 FACE SRGPL
+ct maxillofacial w/o contrast w/3d,neuro,3.88,,ct,ct,CTMXF3D
+ct maxillofacial w/wo contrast,neuro,5.72,,ct,ct,70488 MAX
+ct neck w/ contrast,neuro,6.07,,ct,ct,70491
+ct neck w/o contrast,neuro,3.88,,ct,ct,70490
+ct neck w/wo contrast,neuro,5.72,,ct,ct,70492
+CT NECK W/WO CONTRAST PARATHYROID,neuro,6.07,,ct,ct,CTNECKPARATHWWO
+ct orbits w/ contrast,neuro,6.07,,ct,ct,70481
+ct orbits w/o contrast,neuro,3.88,,ct,ct,70480
+ct orbits w/wo contrast,neuro,5.72,,ct,ct,70482
+ct sinus complete w/o,neuro,3.88,,ct,ct,
+ct sinus complete w/o contrast,neuro,3.88,,ct,ct,70486 SINUS
+CT SINUS SURGICAL PLANNING W/O CONTRAST,neuro,3.88,,ct,ct,
+CT SINUS W/ CONTRAST,neuro,3.88,,ct,ct,
+CT SINUS W/WO CONTRAST,neuro,5.72,,ct,ct,
+ct temporal bones w/ contrast,neuro,6.07,,ct,ct,70481 TEMPORAL
+ct temporal bones w/o,neuro,3.88,,ct,ct,
+ct temporal bones w/o contrast,neuro,3.88,,ct,ct,70480 TEMPORAL
+ct temporal bones w/wo contrast,neuro,5.72,,ct,ct,70482 TEMPORAL
+ct tmj w/o contrast,neuro,3.88,,ct,ct,70486 TMJ
+cta brain and neck w/wo contrast,neuro,10.89,,cta,xx,70496 NECK | CTABRNNKWWO
+cta brain w/wo iv contrast,neuro,10.89,,cta,xx,70496
+cta carotid w/ contrast,neuro,10.89,,cta,xx,70498
+mr aria brain w/o contrast,neuro,3.92,,mr,mr,MRBRNWOARI
+mr brain and mra brain w/ and wo contrast,neuro,6.5,,mr,mr,
+mr brain ms protocol w/o contrast,neuro,3.92,,mr,mr,70551 MS
+mr brain ms protocol w/wo contrast,neuro,6.5,,mr,mr,70553 MS
+MR BRAIN PITUITARY PROTOCOL W/ CONTRAST,neuro,3.92,,mr,mr,70552 PIT
+MR BRAIN POSTERIOR FOSSA W/ CONTRAST,neuro,6.5,,mr,mr,70552 FOSSA
+mr brain posterior fossa w/o contrast,neuro,3.92,,mr,mr,70551 FOSSA
+mr brain posterior fossa w/o contrast limited,neuro,3.92,,mr,mr,70551 FOSSA IAC LTD
+mr brain posterior fossa w/wo contrast,neuro,6.5,,mr,mr,70553 FOSSA
+mr brain quantitative volumetric analysis w/o contrast,neuro,3.92,,mr,mr,70551 NQ
+mr brain quantitative volumetric analysis w/o contrast gntx,neuro,3.92,,mr,mr,70551 NQ GNTX
+mr brain quantitative volumetric analysis w/wo contrast,neuro,6.5,,mr,mr,70553 NQ
+mr brain visual pathways protocol w/o contrast,neuro,3.92,,mr,mr,70551 VP
+mr brain visual pathways protocol w/wo contrast,neuro,6.5,,mr,mr,70553 VP
+MR BRAIN W/ CONTRAST,neuro,6.5,,mr,mr,70552
+mr brain w/o contrast,neuro,3.92,,mr,mr,70551
+MR BRAIN W/O CONTRAST AND MRA BRAIN W/O CONTRAST,neuro,7.84,,mr,mr,70551 MRA BRAIN
+mr brain/orbit w/ and w/o contrast,neuro,6.5,,mr,mr,
+mr brain/orbit w/o contrast,neuro,3.92,,mr,mr,70551 ORBIT
+MR BRAIN/ORBIT W/WO CONTRAST,neuro,6.5,,mr,mr,70553 ORBIT
+mr brain/pituitary w/o contrast,neuro,3.92,,mr,mr,70551 PIT
+mr brain/pituitary w/wo contrast,neuro,6.5,,mr,mr,70553 PIT
+MR CHEST BRACHIAL PLEXUS BILAT W/WO CONTRAST,neuro,11.38,,mr,mr,MRCHBBRACHWWO
+MR CHEST BRACHIAL PLEXUS BILAT WO CONTRAST,neuro,7.84,,mr,mr,MRCHBBRACHWO
+MR CHEST BRACHIAL PLEXUS LT W/WO CONTRAST,neuro,5.69,,mr,mr,MRCHLBRACHWWO
+MR CHEST BRACHIAL PLEXUS LT WO CONTRAST,neuro,3.92,,mr,mr,MRCHLBRACHWO
+MR CHEST BRACHIAL PLEXUS RT W/CONTRAST,neuro,5.69,,mr,mr,MRCHRBRACHW
+MR CHEST BRACHIAL PLEXUS RT W/WO CONTRAST,neuro,5.69,,mr,mr,MRCHRBRACHWWO
+MR CHEST BRACHIAL PLEXUS RT WO CONTRAST,neuro,3.92,,mr,mr,MRCHRBRACHWO
+mr chest brachial plexus w/o contrast,neuro,3.92,,mr,mr,71550 BRACH PL
+MR MAXILLOFACIAL W/ CONTRAST,neuro,3.92,,mr,mr,70542 FACIAL
+mr maxillofacial w/o contrast,neuro,3.92,,mr,mr,70540 FACIAL
+mr maxillofacial w/wo contrast,neuro,6.5,,mr,mr,70543 FACIAL
+MR NECK W/ CONTRAST,neuro,3.92,,mr,mr,
+mr neck w/o contrast,neuro,3.92,,mr,mr,70540 NECK
+MR NECK W/O CONTRAST AND MRA NECK W/O CONTRAST,neuro,7.84,,mr,mr,70540 MRA NECK
+mr neck w/wo contrast,neuro,6.5,,mr,mr,70543 NECK
+MR ORBIT W/O CONTRAST,neuro,3.92,,mr,mr,70540 ORBIT
+mr orbit w/wo contrast,neuro,6.5,,mr,mr,70543 ORBIT
+mr research brain wo 40,neuro,3.92,,mr,mr,MRBRNRESWO40
+mr sacrum/coccyx w/o contrast,neuro,3.92,,mr,mr,72195 SAC
+mr sacrum/coccyx w/wo contrast,neuro,6.5,,mr,mr,72197 SAC
+MR TBI BRAIN W/O CONTRAST,neuro,3.92,,mr,mr,MRBRNWOTBI
+mr temporomandibular joints w/o contrast,neuro,3.92,,mr,mr,70336
+mr venogram brain with/without contrast,neuro,6.5,,mr,mr,70546 MRV
+mr venogram brain without contrast,neuro,3.92,,mr,mr,70544 MRV
+mra brain w/o contrast,neuro,3.92,,mr,mr,70544
+mra brain w/wo contrast,neuro,6.5,,mr,mr,70546
+mra brain/neck w/o contrast,neuro,3.92,,mr,mr,70544 NECK
+mra neck w/o contrast,neuro,3.92,,mr,mr,70547
+mra neck w/wo contrast,neuro,6.5,,mr,mr,70549
+mri brain w/wo contrast,neuro,6.5,,mr,mr,70553
+NM BRAIN DaTscan,neuro,3.85,,nm,nm,
+nm brain striatal spect imaging (dat scan),neuro,3.85,,nm,nm,78803 DAT
+nm brain striatal spect imaging dat scan,neuro,3.85,,nm,nm,
+pet amyloid amyvid,neuro,9.39,,pt,pt,PTBRNAL
+pet amyloid neuraceq,neuro,9.39,,pt,pt,PTBRNNEU
+pet amyloid vizamyl,neuro,9.39,,pt,pt,PTBRNALVIZ
+pet brain research,neuro,9.39,,pt,pt,78608 RESEARCH
+PET RESEARCH AMYLOID,neuro,9.39,,pt,pt,PTRESAL
+pet research tau,neuro,10.49,,pt,pt,PTRESTAU
+pt pet brain amyloid imaging,neuro,9.39,,pt,pt,78608 AMYLOID
+pt pet scan brain,neuro,9.39,,pt,pt,78608
+CR BONE SURVEY INFANT,peds,1,,cr,xr,77076
+CR LOWER EXTREMITY INFANT MINIMUM 2V BILAT,peds,1,,cr,xr,73592 BILAT
+CR LOWER EXTREMITY INFANT MINIMUM 2V LT,peds,1,,cr,xr,73592 LT
+CR LOWER EXTREMITY INFANT MINIMUM 2V RT,peds,1,,cr,xr,73592 RT
+CR UPPER EXTREMITY INFANT MINIMUM 2V LT,peds,1,,cr,xr,73092 LT
+CR UPPER EXTREMITY INFANT MINIMUM 2V RT,peds,1,,cr,xr,73092 RT
+cr cervical spine 2v/3v,spine,1,,cr,xr,72040
+cr cervical spine 4v/5v,spine,1,,cr,xr,72050
+cr cervical spine 7 view - davis series,spine,1,,cr,xr,72052 DS
+cr cervical spine w/ flexion and extension minimum 5v,spine,1,,cr,xr,72052
+cr lumbar spine 1v,spine,1,,cr,xr,72020 LS
+cr lumbar spine 2v/3v,spine,1,,cr,xr,72100
+cr lumbar spine minimum 4v,spine,1,,cr,xr,72110
+cr lumbar spine minimum 5 views with bending view,spine,1,,cr,xr,72114
+cr thoracic spine 1v,spine,1,,cr,xr,72020 TS
+cr thoracic spine 2/3v,spine,1,,cr,xr,72070
+cr thoracic spine minimum 4v,spine,1,,cr,xr,72074
+cr thoracolumbar spine 2v,spine,1,,cr,xr,72080
+ct cervical spine w/ contrast,spine,8.97,,ct,ct,72126
+ct cervical spine w/o contrast,spine,6.57,,ct,ct,72125
+ct cervical spine w/o contrast w/ 3d,spine,6.57,,ct,ct,72125 3D
+ct lumbar spine w/ contrast,spine,8.97,,ct,ct,72132
+ct lumbar spine w/o contrast,spine,6.57,,ct,ct,72131
+ct lumbar spine w/o contrast w/ 3d,spine,6.57,,ct,ct,72131 3D
+ct lumbar spine w/wo contrast,spine,6.57,,ct,ct,72133
+ct myelogram lumbar spine,spine,8.97,,ct,ct,72132 CT MYELO L
+CT THORACIC SPINE W/ CONTRAST,spine,8.97,,ct,ct,72129
+ct thoracic spine w/o contrast,spine,6.57,,ct,ct,72128
+CT THORACIC SPINE W/WO CONTRAST,spine,8.96,,ct,ct,72130
+MR CERVICAL SPINE W/ CONTRAST,spine,7.09,,mr,mr,72142
+mr cervical spine w/o contrast,spine,4.67,,mr,mr,72141
+MR LUMBAR SPINE W/ CONTRAST,spine,7.09,,mr,mr,72149
+mr lumbar spine w/o contrast,spine,4.67,,mr,mr,72148
+MR SACRUM/COCCYX W/ CONTRAST,spine,6.5,,mr,mr,72196 SAC
+MR THORACIC SPINE W/ CONTRAST,spine,4.67,,mr,mr,72147
+mr thoracic spine w/o contrast,spine,4.67,,mr,mr,72146
+mri cervical spine w/wo contrast,spine,7.09,,mr,mr,72156
+mri lumbar spine w/wo contrast,spine,7.09,,mr,mr,72158
+mri thoracic spine w/wo contrast,spine,7.09,,mr,mr,72157
+rf myelogram lumbar spine,spine,10,,rf,rf,62304
+MR BRAIN AND MRA BRAIN W/WO CONTRAST,neuro,10.42,,mr,mr,70553 MRA BN WWO
+MRA CHEST THORACIC OUTLET PROTOCOL W/WO CONTRAST,chest,5.69,,mr,mr,71555 BRACH PL
+MRA UPPER EXTREMITY LT W/WO CONTRAST,msk,5.69,,mr,mr,73225 UE LT
+MR BRAIN QUANTITATIVE VOLUMETRIC ANALYSIS WO/W CONTRAST GNTX,neuro,6.5,,mr,mr,70553 NQ GNTX
+MR RESEARCH BRAIN W/O,neuro,3.92,,mr,mr,MRBRNRESWO60
+CT UROGRAM RESEARCH PATAPSCO,body,8.44,,ct,ct,CTRESABDPLPATA
+US BREAST CYST ASPIRATION MULTI LESION RIGHT,breast,25,,us,us,76942 US BR CYST ASP MULTI RT
+CT ARTHROGRAM SHOULDER RT,msk,5.07,,ct,ct,73201 ART SHD RT
+CT ARTHROGRAM SHOULDER LT,msk,5.07,,ct,ct,73201 ART SHD LT
+MRA LOWER EXTREMITY LT W/WO CONTRAST,msk,5.69,,mr,mr,73725 LE LT
+MRA LOWER EXTREMITY BILAT W/WO CONTRAST,msk,11.38,,mr,mr,73725 LE BIL
+MRA ABDOMEN W/O CONTRAST,body,6.53,,mr,mr,MRAABDWO
+MRA BRAIN W/ CONTRAST,neuro,3.92,,mr,mr,70545
+MR ABDOMEN W/ MRCP W/ CONTRAST,body,10.15,,mr,mr,74182 MRCP
+MR BRAIN W/O CONTRAST AND MRA HEAD/NECK W/O CONTRAST,neuro,7.84,,mr,mr,70551 HNA
+MR NECK AND MRA NECK W/WO CONTRAST,neuro,13,,mr,mr,70543 MRA NECK
+DEXA RE-IMAGE COMPLETE,dexa,0,,dexa,dexa,122
