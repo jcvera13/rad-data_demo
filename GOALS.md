@@ -26,7 +26,13 @@ A persistent, accession-indexed daily exam read log and historical counter, usin
 | M4 | Live access remains disabled. Pilot acceptance requires producer validation, independent reconciliation and Windows tests demonstrating that collection cannot interfere with clinical interface files. |
 | M5 | Assignment snapshots remain deferred pending validation and authorization. |
 
-The 12 synthetic edge tests pass on the current schema. The recovery drill restored coordinated sender and receiver backups both before receiver commit and after commit with acknowledgement interrupted. Replay preserved daily counts, WU and receipts. Older-schema upgrades and independently timed backups remain untested. See the [edge runbook](docs/EDGE.md) for reproduction commands.
+The 16 synthetic edge tests pass on the current schema. The recovery drill restored coordinated sender and receiver backups both before receiver commit and after commit with acknowledgement interrupted. Replay preserved daily counts, WU and receipts. Older-schema upgrades and independently timed backups remain untested. See the [edge runbook](docs/EDGE.md) for reproduction commands.
+
+### RadFetch daily PHP validation
+
+- Duplicate replay passed. Summary AMT and raw Detail ExamAmt both totaled 8. Six Detail rows became five after removing one identical duplicate. RadFetch flagged one accession with conflicting reader and ExamValue fields and withheld it. The two remaining eligible procedure rows counted as one provisional accession. A partial response preserved the prior batch.
+- Zero-result replay passed. The same HTML yielded zero eligible accessions and no batch with a direct HTTP 200 POST for 11/8/2026 and was rejected with initial GET metadata. Wrong or invalid dates, redirects, failed HTTP status, missing context and a body digest mismatch were also rejected.
+- The saved December 3 report reconciled exactly at 791 amount units across 10 readers and 100 reader-by-modality cells. The offline parser tests used synthetic data. Live retrieval and clinical reconciliation remain pending.
 
 ## Out of scope for MVP
 Enterprise-wide agents, direct SQL Server integration, production hosting deployment, new authentication stacks, clinical write-back, comprehensive reading-time estimation, and QGenda integration. Preserve future compatibility with approved infrastructure.

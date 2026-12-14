@@ -48,3 +48,25 @@ Saved order and distribution tables use candidate headers from synthetic fixture
 Run `python -m unittest -v edge.test_recovery` with the reporting dependencies installed. The drill creates disposable synthetic sender and receiver databases and first acknowledges a baseline batch. A second batch is pending when all writers stop. The drill takes a coordinated pair of SQLite backups, checks integrity, and restores each into a fresh database. One case stops before receiver commit; the other interrupts acknowledgement publication immediately after commit.
 
 Resume transfer into an empty handoff, run the receiver, then run transfer again to collect the acknowledgement. Compare the restored daily report, source freshness, receipt contents and pending count with an uninterrupted control. Keep the same procedure catalog and WU reference files for the comparison. Coordinating the two backups and starting with an empty handoff matters: an acknowledgement from a newer receiver state could otherwise mark missing data as delivered. Independently timed backups, post-backup data loss, live-host recovery and upgrades from older schemas are outside this drill.
+
+## Saved PHP daily report duplicate check
+
+Pass `--report-date YYYY-MM-DD` to `radfetch` with the saved daily HTML. The command checks both tables and the requested date. It compares Summary AMT with the original Detail ExamAmt by reader and modality before collapsing repeated reporting rows. A successful run prints JSON with raw and deduplicated row counts, provisional accession counts by reader, and conflicts. Conflict entries identify the accession by HMAC token and give one-based positions among Detail body rows, plus the differing field names. If a row for one procedure conflicts, the entire accession is held from this run's output. Keep the saved input in approved storage for review. PHP amounts and conflict details stay in the local report output; the outbox receives eligible activity observations.
+
+A failed validation writes no batch. Header-only responses fail validation. Explicit empty responses require the request evidence below. The command reports on one saved snapshot per run. The append-only outbox retains prior observations and does not revise earlier run results. Reproduce using `python -m unittest -v edge.test_php_daily`.
+
+### Verify a saved zero-result response
+
+Save the response body and a JSON sidecar from the same exchange. The sidecar contains the method, decoded DateFilterString form value, HTTP status, whether the request redirected, and the SHA-256 digest of the exact saved response bytes. Use the captured request and response metadata as the source for these values.
+
+    {
+      "method": "POST",
+      "date_filter_string": "11/8/2026",
+      "status": 200,
+      "redirected": false,
+      "body_sha256": "<SHA-256 of the saved HTML bytes>"
+    }
+
+    python -m edge radfetch empty.html --report-date 2026-11-08 --request-context empty-request.json --issuer demo --sender synthetic
+
+RadFetch accepts the expected report heading and date form with two explicit no-results messages and no result tables only with a matching direct date POST. It prints `response: confirmed_empty` with zero counts and creates no delivery batch. The same HTML with GET context fails. The digest pairs the sidecar with the saved body. The sidecar relies on trusted capture metadata.

@@ -74,9 +74,15 @@ def validate(row):
         raise ValueError("unknown observation schema")
     if row["event"] not in FIELDS[row["source"]] or not re.fullmatch("[0-9a-f]{64}", row["accession_token"]):
         raise ValueError("invalid event")
-    for key in ("procedure", "actor", "reader"):
+    for key in ("actor", "reader"):
         if row[key] is not None:
             identifier(row[key])
+    procedure = row["procedure"]
+    if procedure is not None and not (
+        isinstance(procedure, str) and re.fullmatch(r"[A-Za-z0-9_.@-]+(?: [A-Za-z0-9_.@-]+)*", procedure)
+        and len(procedure) <= 100
+    ):
+        raise ValueError("invalid procedure code")
     for metric in ("wu", "wrvu"):
         value = row[metric]
         if value is not None and (row["event"] != "first_final_date" or type(value) not in (int, float) or not math.isfinite(value)):

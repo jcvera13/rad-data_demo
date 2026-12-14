@@ -18,6 +18,11 @@ def main():
         p.add_argument("input", type=Path if name=="radfetch" else str)
         p.add_argument("--issuer", required=True)
         p.add_argument("--sender", required=True)
+        if name == "radfetch":
+            p.add_argument("--report-date", type=date.fromisoformat,
+                           help="Validate Summary and Detail for a saved daily PHP report")
+            p.add_argument("--request-context", type=Path,
+                           help="Sanitized JSON request and response metadata for an empty daily report")
     for name in ("transfer","receive"):
         subs.add_parser(name).add_argument("handoff", type=Path)
     subs.add_parser("status")
@@ -27,6 +32,8 @@ def main():
     report.add_argument("--catalog", type=Path)
     report.add_argument("--reference", type=Path)
     args = parser.parse_args()
+    if args.command == "radfetch" and args.request_context and not args.report_date:
+        parser.error("--request-context requires --report-date")
     if args.db is None:
         base = Path(os.getenv("LOCALAPPDATA", Path.home()/".local"/"share"))/"RadData"
         args.db = base/("receiver.sqlite" if args.command in ("receive", "history") else "edge.sqlite")
@@ -41,6 +48,13 @@ def main():
         print(json.dumps(status(args.db)))
     else:
         key = bytes.fromhex(os.environ["RAD_EDGE_KEY_HEX"])
+        if args.command == "radfetch" and args.report_date:
+            from .php_daily import read_daily
+            context = json.loads(args.request_context.read_text()) if args.request_context else None
+            rows, counts = read_daily(args.input, args.report_date, args.issuer, key, request_context=context)
+            counts["batch"] = seal(args.db, args.sender, rows) if rows else None
+            print(json.dumps(counts))
+            return
         rows = (radfetch if args.command=="radfetch" else radcapture)(args.input,args.issuer,key)
         print(seal(args.db,args.sender,rows) or "no new observations")
 

@@ -47,6 +47,8 @@ def parse_html(data, issuer, key):
     if len(matches) != 1:
         raise ValueError("expected one recognized source table")
     source, (headers, *rows) = matches[0]
+    if source == "php_completed" and {"ExamAmt", "Radiologist", "Modality"} <= set(headers):
+        raise ValueError("daily completed detail requires an explicit report date")
     if len(set(headers)) != len(headers) or any(len(cells) != len(headers) for cells in rows):
         raise ValueError("malformed source table")
     events = []
