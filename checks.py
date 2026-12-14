@@ -66,7 +66,13 @@ check("null StudyDateTime rows use the fallback date", src.get("ObservationDateT
 
 # ---- tiles on the full range
 d = ldb.with_basis(grp, "ReportDate")   # the app uses sign date
-ref = ec.Reference(ec.read_reference(cfg["reference"], ".csv"))
+active_ref = ec.Reference(ec.read_reference(cfg["reference"], ".csv"))
+approved = active_ref.match(["MR DIAGNOSTIC BREAST BILAT W/WO CONTRAST"]).iloc[0]
+check("active WU reference preserves the approved breast MRI value",
+      approved["match"] == "exact" and approved["wrvu"] == 10.32)
+# The drift and missing-reference checks below use the paired fabricated fixtures.
+demo_reference = Path(cfg["database"]).with_name("ReferenceData_demo.csv")
+ref = ec.Reference(ec.read_reference(demo_reference, ".csv"))
 res = {t.id: t.compute(d, cfg, ref) for t in tiles.TILES}
 check("all ten tiles produce a view on the demo data", all(r.kind != "blocked" for r in res.values()), str({k: v.kind for k, v in res.items()}))
 wl = res["workload"]

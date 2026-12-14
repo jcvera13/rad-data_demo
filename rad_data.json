@@ -1,7 +1,7 @@
 {
   "_note": "Demo configuration: fabricated data and fake sign-ins. Copy rad_data.example.json for real use.",
   "database": "demo/rad_data_demo.db",
-  "reference": "demo/ReferenceData_demo.csv",
+  "reference": "reference/WorkUnits.csv",
   "audit_log": "demo/audit_log.csv",
   "auth_mode": "dev",
   "demo": true,

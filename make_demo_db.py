@@ -102,10 +102,12 @@ def main(seed: int = 7) -> None:
     df.to_sql("exams", con, index=False, if_exists="replace")
     con.close()
 
-    ref = [(d, "demo", wu, round(wu * 10), m.lower(), "xr" if m == "CR" else m.lower())
+    ref = [(d, "demo", wu, round(wu * 10), m.lower(), "xr" if m == "CR" else m.lower(), "")
            for d, m, wu, _ in EXAMS if d not in NOT_IN_LOOKUP]
-    ref.append(("cr hand*", "demo", 1.0, 10, "cr", "xr"))
-    pd.DataFrame(ref, columns=["exam", "part", "wrvu", "ppc", "modality", "log"]).to_csv(OUT / "ReferenceData_demo.csv", index=False)
+    ref.append(("cr hand*", "demo", 1.0, 10, "cr", "xr", ""))
+    ref.append(("MR DIAGNOSTIC BREAST BILAT W/WO CONTRAST", "", 10.32, "", "mr", "mr", "MRBRBDIWWO"))
+    columns = ["exam", "part", "wrvu", "ppc", "modality", "log", "ExamCode"]
+    pd.DataFrame(ref, columns=columns).to_csv(OUT / "ReferenceData_demo.csv", index=False)
     print(f"{len(df):,} fabricated exams, {df['Radiologist'].nunique()} readers -> {OUT}")
 
 
