@@ -19,14 +19,14 @@ A persistent, accession-indexed daily exam read log and historical counter, usin
 
 | Milestone | Current evidence and remaining work |
 |---|---|
-| M0 | Source definitions and architecture are documented. A consolidated inventory of reusable import, lookup, schema, UI and test components remains open. |
+| M0 | Source definitions and architecture are documented. The [offline inventory and synthetic reconciliation](docs/OFFLINE_CHECK.md) cover reusable import, lookup, schema, UI and test components. |
 | M1 | The synthetic offline gate passes. RadFetch parses saved CSV and PHP tables. RadCapture accepts packaged XML fixtures only. The SQLite outbox and separate receiver support replay and reject malformed batches. |
-| M2 | The read-only history command groups provisional first-final accessions by day and reader. It reports recorded WU, reference-matched WU, and missing or conflicting procedure values separately. Independent first-final evidence and reader reconciliation are pending. |
-| M3 | Daily history and source capture times are available to the offline operator. Personal Streamlit history, verified counts and stale-feed indicators remain open. |
+| M2 | The read-only history command groups provisional first-final accessions by day and reader. It reports recorded WU, reference-matched WU, and missing or conflicting procedure values separately. All three eligible synthetic accessions match the independent answer sheets by reader, date and WU. One disputed accession remains excluded. Independent producer first-final evidence and clinical reader reconciliation are pending. |
+| M3 | The optional synthetic My Data panel shows personal provisional counts, observed dates and last eligible capture. A Streamlit test switches between two members on the actual My Data page with the workers stopped and confirms that a bad WU reference leaves the legacy reports available. Verified counts, personal activity logging and stale-feed indicators remain open. |
 | M4 | Live access remains disabled. Pilot acceptance requires producer validation, independent reconciliation and Windows tests demonstrating that collection cannot interfere with clinical interface files. |
 | M5 | Assignment snapshots remain deferred pending validation and authorization. |
 
-The 16 synthetic edge tests pass on the current schema. The recovery drill restored coordinated sender and receiver backups both before receiver commit and after commit with acknowledgement interrupted. Replay preserved daily counts, WU and receipts. Older-schema upgrades and independently timed backups remain untested. See the [edge runbook](docs/EDGE.md) for reproduction commands.
+The 18 synthetic edge tests pass on the current schema. The recovery drill restored coordinated sender and receiver backups both before receiver commit and after commit with acknowledgement interrupted. Replay preserved daily counts, WU and receipts. Older-schema upgrades and independently timed backups remain untested. See the [edge runbook](docs/EDGE.md) for reproduction commands.
 
 ### RadFetch daily PHP validation
 

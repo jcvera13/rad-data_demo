@@ -232,6 +232,9 @@ def my_data():
     if not user.reader:
         st.info("Your account is not linked to a radiologist ID, so there is no personal data to show.")
         st.stop()
+    if cfg.get("demo") and cfg.get("edge_receiver"):
+        from edge.personal import show_history
+        show_history(user, cfg)
     own = access.own_rows(user, cfg)
     if own.empty:
         st.info("No exams were found for your ID in this database.")

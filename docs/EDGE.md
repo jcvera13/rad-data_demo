@@ -32,7 +32,7 @@ Snowflake, Cloud Run backed by persistent storage, and a self-hosted server can 
 
 ## Daily history on the offline receiver
 
-Use the reporting workstation's application requirements (including pandas) and the edge requirements. The history command opens an existing SQLite database read-only. It is an operator command for synthetic staging data. No Streamlit route exposes its reader-level output.
+Use the reporting workstation's application requirements (including pandas) and the edge requirements. The history command opens an existing SQLite database read-only. It is an operator command for synthetic staging data. The optional synthetic My Data panel reads only the mapped reader’s history; see [the reconciliation check](OFFLINE_CHECK.md).
 
     python -m edge --db /tmp/rad-demo/server.sqlite history --start 2026-11-01 --end 2026-11-30 --catalog edge/fixtures/procedures.csv --reference edge/fixtures/wu_reference.csv
     python -m unittest discover -v -s edge -t .

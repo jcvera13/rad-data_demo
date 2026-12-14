@@ -36,7 +36,7 @@ DEFAULTS = {"auth_mode": "dev", "default_days": 180, "range_presets": [30, 90, 1
 def load_config(path: str | Path | None = None) -> dict:
     p = Path(path or os.environ.get("RAD_DATA_CONFIG") or HERE / "rad_data.json")
     cfg = {**DEFAULTS, **json.loads(p.read_text(encoding="utf-8"))}
-    for k in ("database", "reference", "audit_log"):
+    for k in ("database", "reference", "audit_log", "edge_receiver", "edge_catalog", "edge_reference"):
         if cfg.get(k) and not Path(cfg[k]).is_absolute():
             cfg[k] = str((p.parent / cfg[k]).resolve())
     cfg["users"] = {str(k).strip().lower(): v for k, v in cfg["users"].items()}
@@ -121,6 +121,17 @@ def own_rows(user: User, cfg: dict) -> pd.DataFrame:
         return df.iloc[0:0].drop(columns="AssignedTo")
     # AssignedTo would name other readers (who an exam was assigned to), so members never receive it
     return df[df["Radiologist"].str.lower().eq(user.reader.lower()).fillna(False)].drop(columns="AssignedTo")
+
+
+def own_history(user: User, cfg: dict):
+    """Read personal aggregates from the optional synthetic receiver without shared caching."""
+    if not cfg.get("demo") or not cfg.get("edge_receiver") or user.role not in ("member", "admin") or not user.reader:
+        return None
+    from edge.history import history
+    catalog = Path(cfg["edge_catalog"]) if cfg.get("edge_catalog") else None
+    reference = Path(cfg["edge_reference"]) if cfg.get("edge_reference") else None
+    result = history(Path(cfg["edge_receiver"]), reader_scope=user.reader, catalog=catalog, reference=reference)
+    return result["daily"], result["last_capture_utc"].get("fluency")
 
 
 def all_rows(user: User, cfg: dict) -> pd.DataFrame:
