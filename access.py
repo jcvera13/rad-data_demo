@@ -18,6 +18,8 @@ import hashlib
 import hmac
 import json
 import os
+import time
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,10 +28,11 @@ import pandas as pd
 import streamlit as st
 
 import localdb as ldb
+import report_store
 
 HERE = Path(__file__).resolve().parent
 DEFAULTS = {"auth_mode": "dev", "default_days": 180, "range_presets": [30, 90, 180, 365], "min_readers": 5,
-            "min_cell": 10, "min_reads": 5, "demo": False, "chest_xr_modalities": ["CR", "DX", "XR"], "fallback": True, "users": {}, "hash_key": "change-me"}
+            "min_cell": 10, "demo": False, "fallback": True, "users": {}, "hash_key": "change-me"}
 
 
 # ---------------------------------------------------------------- configuration
@@ -39,7 +42,29 @@ def load_config(path: str | Path | None = None) -> dict:
     for k in ("database", "reference", "audit_log"):
         if cfg.get(k) and not Path(cfg[k]).is_absolute():
             cfg[k] = str((p.parent / cfg[k]).resolve())
-    cfg["users"] = {str(k).strip().lower(): v for k, v in cfg["users"].items()}
+    environment = os.environ.get("RAD_DATA_ENV", cfg.get("environment", "production"))
+    if environment not in ("demo", "production"):
+        raise ValueError("Unknown Rad-Data environment.")
+    cfg["environment"] = environment
+    if environment == "production":
+        if cfg["auth_mode"] != "oidc" or cfg["demo"]:
+            raise ValueError("Production requires approved OIDC configuration.")
+        if not isinstance(cfg.get("oidc_issuer"), str) or not cfg["oidc_issuer"].startswith("https://"):
+            raise ValueError("Production requires an approved HTTPS issuer.")
+        if not os.environ.get("RAD_DATA_REPORT_DSN"):
+            raise ValueError("Production reporting connection is missing.")
+        if any(type(cfg.get(flag, False)) is not bool for flag in ("group_summary_enabled", "summary_exports_enabled")):
+            raise ValueError("Production reporting flags must be booleans.")
+        if cfg.get("reference") and (cfg.get("reference_units") != "WU" or not cfg.get("reference_wu_header")):
+            raise ValueError("The productivity lookup requires an approved WU value column.")
+        for subject, entry in cfg["users"].items():
+            reader = entry.get("reader")
+            if (not subject or len(subject) > 512 or entry.get("role") not in ("member", "admin")
+                or reader is not None and (not isinstance(reader, str) or not reader.strip() or len(report_store.reader_key(reader)) > 512)
+                or entry.get("role") == "member" and reader is None):
+                raise ValueError("Invalid production identity mapping.")
+    else:
+        cfg["users"] = {str(k).strip().lower(): v for k, v in cfg["users"].items()}
     cfg["hash_key"] = os.environ.get("RAD_DATA_HASH_KEY") or cfg["hash_key"]
     return cfg
 
@@ -65,16 +90,52 @@ def resolve_user(cfg: dict) -> User:
             st.write("Sign in with your organisation account to continue.")
             st.button("Sign in", on_click=st.login)
             st.stop()
+        if cfg["environment"] == "production":
+            claims = st.user.to_dict()
+            st.sidebar.button("Sign out", on_click=st.logout)
+            user = production_identity(cfg, claims)
+            if user is None:
+                st.warning("Your session has expired or could not be verified.")
+                st.button("End session", on_click=st.logout)
+                st.stop()
+            return user
         login = str(getattr(st.user, "email", "") or "").strip().lower()
-    else:
+    elif cfg["auth_mode"] == "dev" and cfg["environment"] == "demo":
         st.sidebar.warning("Development sign-in. In production this is single sign-on.")
         opts = [*users, "unmapped.person"]
         want = st.query_params.get("as")
         login = st.sidebar.selectbox("Sign in as", opts, index=opts.index(want) if want in opts else 0, key="dev_user")
+    else:
+        raise ValueError("Unsupported authentication configuration.")
     entry = users.get(login)
     if not entry or entry.get("role") not in ("member", "admin"):
         return User(login, "none", None)
     return User(login, entry["role"], entry.get("reader"))
+
+
+def production_identity(cfg: dict, claims: dict) -> User | None:
+    """Trust only verified claims from Streamlit's OIDC flow and a server-owned subject map."""
+    subject = claims.get("sub")
+    expiry = claims.get("exp")
+    if (claims.get("iss") != cfg["oidc_issuer"] or not isinstance(subject, str) or not subject
+        or len(subject) > 512 or type(expiry) not in (int, float) or not (time.time() < expiry < float("inf"))):
+        return None
+    entry = cfg["users"].get(subject, {})
+    role, reader = entry.get("role"), entry.get("reader")
+    if role == "admin" or role == "member" and isinstance(reader, str) and reader.strip():
+        return User(subject, role, reader)
+    return User(subject, "none", None)
+
+
+@contextmanager
+def reporting_db():
+    """Suppress protected data and connection details on reporting or audit failure."""
+    try:
+        with report_store.open_reporting() as db:
+            yield db
+    except Exception:
+        st.error("The reporting service is unavailable. Contact the Rad-Data operator.")
+        st.stop()
 
 
 # ---------------------------------------------------------------- data (the access layer)
@@ -84,10 +145,9 @@ def _hash_ids(s: pd.Series, key: str) -> pd.Series:
     return t.map(m)
 
 
-@st.cache_data(show_spinner="Reading database...")
-def _all_rows(path: str, stamp: float, fallback: bool, _key: str) -> pd.DataFrame:
+def _all_rows(path: str, fallback: bool, key: str) -> pd.DataFrame:
     df = ldb.load(path, fallback=fallback)
-    df["AccessionNumber"] = _hash_ids(df["AccessionNumber"], _key)   # identifiers never leave this function
+    df["AccessionNumber"] = _hash_ids(df["AccessionNumber"], key)
     return df
 
 
@@ -96,9 +156,8 @@ def alias_map(df: pd.DataFrame) -> dict:
     return ldb.anonymize_map(pd.concat([df["Radiologist"], df["AssignedTo"]]))
 
 
-@st.cache_data(show_spinner=False)
-def _group_rows(path: str, stamp: float, fallback: bool, _key: str) -> pd.DataFrame:
-    df = _all_rows(path, stamp, fallback, _key)
+def _group_rows(path: str, fallback: bool, key: str) -> pd.DataFrame:
+    df = _all_rows(path, fallback, key)
     m = alias_map(df)
     return df.assign(Radiologist=df["Radiologist"].map(m), AssignedTo=df["AssignedTo"].map(m))
 
@@ -111,11 +170,16 @@ def _db(cfg: dict) -> tuple:
     if not p.is_file():
         st.error(f"Database not found: {p}")
         st.stop()
-    return str(p), p.stat().st_mtime, bool(cfg["fallback"]), cfg["hash_key"]
+    return str(p), bool(cfg["fallback"]), cfg["hash_key"]
 
 
 def own_rows(user: User, cfg: dict) -> pd.DataFrame:
     """The signed-in person's own exams, whatever their role. Empty when the login has no reader ID."""
+    if cfg.get("environment") == "production":
+        if user.role not in ("member", "admin") or not user.reader:
+            return ldb.normalize(pd.DataFrame()).drop(columns="AssignedTo")
+        with reporting_db() as db:
+            return report_store.exam_rows(db, reader=user.reader, release_id=cfg.get("release_id")).drop(columns="AssignedTo")
     df = _all_rows(*_db(cfg))
     if not user.reader:
         return df.iloc[0:0].drop(columns="AssignedTo")
@@ -127,12 +191,24 @@ def all_rows(user: User, cfg: dict) -> pd.DataFrame:
     """Every exam with real reader IDs. Admin only."""
     if not user.is_admin:
         raise PermissionError("admin access required")
+    if cfg.get("environment") == "production":
+        with reporting_db() as db:
+            return report_store.exam_rows(db, administrator=True, release_id=cfg.get("release_id"))
     return _all_rows(*_db(cfg))
 
 
 def group_rows(cfg: dict) -> pd.DataFrame:
     """Every exam with readers replaced by R01, R02..., for the anonymised group views."""
+    if cfg.get("environment") == "production":
+        raise PermissionError("Production group reporting provides aggregate results only.")
     return _group_rows(*_db(cfg))
+
+
+def group_summary(user: User, cfg: dict) -> pd.DataFrame:
+    if cfg.get("environment") != "production" or user.role not in ("member", "admin"):
+        raise PermissionError("Group reporting access required.")
+    with reporting_db() as db:
+        return report_store.group_months(db, cfg["min_cell"], cfg["min_readers"], cfg.get("release_id"))
 
 
 # ---------------------------------------------------------------- audit log
@@ -141,6 +217,10 @@ def _safe(v: str) -> str:
 
 
 def audit(cfg: dict, user: User, action: str, detail: str = "") -> None:
+    if cfg.get("environment") == "production":
+        with reporting_db() as db:
+            report_store.audit(db, user.login, user.role, action, detail)
+        return
     p = cfg.get("audit_log")
     if not p:
         return
@@ -158,6 +238,7 @@ def audit(cfg: dict, user: User, action: str, detail: str = "") -> None:
 def audit_once(cfg: dict, user: User, action: str, detail: str = "") -> None:
     """Log a page view once per browser session, not on every rerun."""
     seen = st.session_state.setdefault("_audit_seen", set())
-    if (action, detail) not in seen:
-        seen.add((action, detail))
+    key = (user.login, user.role, action, detail)
+    if key not in seen:
         audit(cfg, user, action, detail)
+        seen.add(key)

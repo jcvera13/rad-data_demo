@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""checks - assertions for the access rules and the ten tiles, on the fabricated demo database.
+"""checks - assertions for the access rules and the nine tiles, on the fabricated demo database.
 
 Run:  python make_demo_db.py   (once)   then   python checks.py
 Exit code 0 = everything passed. Streamlit warnings about 'missing ScriptRunContext' are expected outside the app.
@@ -68,7 +68,7 @@ check("null StudyDateTime rows use the fallback date", src.get("ObservationDateT
 d = ldb.with_basis(grp, "ReportDate")   # the app uses sign date
 ref = ec.Reference(ec.read_reference(cfg["reference"], ".csv"))
 res = {t.id: t.compute(d, cfg, ref) for t in tiles.TILES}
-check("all ten tiles produce a view on the demo data", all(r.kind != "blocked" for r in res.values()), str({k: v.kind for k, v in res.items()}))
+check("all nine tiles produce a view on the demo data", len(res) == 9 and all(r.kind != "blocked" for r in res.values()), str({k: v.kind for k, v in res.items()}))
 wl = res["workload"]
 w = wl.frames["All modalities"]
 check("produced vs read: kind and series", wl.kind == "trend" and list(w.columns) == ["Produced", "Read"], str(list(wl.frames)))
@@ -78,9 +78,6 @@ check("produced never exceeds what was signed overall (every exam is signed once
 tot = wl.frames["Totals by modality"]
 check("per-modality frames exist and match the totals table", {"CT", "MR", "CR"} <= set(wl.frames) and set(tot["Modality"]) <= set(wl.frames))
 check("modality totals add up to the all-modality series", abs(tot["Read"].sum() - w["Read"].sum()) < 1.0)
-sp = res["productivity"].frames["Spread"]
-check("productivity range leaves out the reader with too few exams", int(sp["Readers"].iloc[0]) == 12, f"{sp['Readers'].tolist()}")
-check("productivity range has no min/max columns", not any(c in sp for c in ("Min", "Max", "Minimum", "Maximum")))
 check("heatmap cells all meet the minimum cell size", (res["arrival"].frames["Exams by weekday and hour"]["Exams"] >= cfg["min_cell"]).all())
 late = res["late"].frames["By study month"]
 check("late signs: some but not all exams reported later (the newest month cannot have late signs yet)",
@@ -95,7 +92,8 @@ check("dictionary gaps does not list a matched exam without missing WU",
 # ---- anonymity rules
 few = d[d["Radiologist"].isin(sorted(d["Radiologist"].unique())[:3])]
 check("tiles are blocked below the minimum reader count",
-      all(tiles.TILES[i].compute(few, cfg, ref).kind == "blocked" for i in (0, 1, 2, 3, 4)))
+      all(tile.compute(few, cfg, ref).kind == "blocked"
+          for tile in tiles.TILES if tile.id in {"workload", "mix", "arrival", "late", "turnaround", "coverage"}))
 one_day = d[d["Day"] == d["Day"].max()]
 r1 = tiles.arrival(one_day, cfg)
 check("one-day range hides small heatmap cells", r1.kind != "heatmap" or len(r1.frames["Exams by weekday and hour"]) == 0 or
@@ -150,7 +148,6 @@ check("find: contrast and modality guessed from the name",
 import examcalc as _ec
 _alias = _ec.read_reference(__import__("io").StringIO("Exam,ExamValue(WU)\ncr chest 1v,1.00\nmg ductogram lt,\n"), ".csv")
 check("reference reader accepts the ExamValue(WU) header and blank WU", list(_alias.columns)[:2] == ["exam", "wrvu"] and _alias["wrvu"].isna().sum() == 1)
-check("position text", tiles.position(1.0, {"Lower quartile": 2, "Upper quartile": 3}) == "below the middle half of readers")
 
 # ---- personal benchmarks (My data)
 mine = tiles.last_months(ldb.with_basis(own, "ReportDate"))
@@ -159,28 +156,9 @@ check("last 3 months window ends at the reader's newest exam and spans about 3 m
 top10 = tiles.top_exams(mine)
 check("top 10 exams: ten rows, most-read first", len(top10) == 10 and top10["Reads"].is_monotonic_decreasing and top10["Rank"].tolist() == list(range(1, 11)))
 check("top 10 counts add up to at most the window", int(top10["Reads"].sum()) <= len(mine))
-xr = tiles.is_chest_xr(mine, cfg)
-check("chest X-ray rows are found in the demo data", xr.sum() > 0, f"{int(xr.sum())} rows")
 for n in (5, 10, 20, 30):
     check(f"top {n}: at most {n} rows, most-read first", len(tiles.top_exams(mine, n)) == min(n, mine["ExamDescription"].nunique())
           and tiles.top_exams(mine, n)["Reads"].is_monotonic_decreasing)
-for bottom in (False, True):
-    nm = "bottom" if bottom else "top"
-    bm = tiles.exam_speed(mine, cfg, 3, bottom=bottom, by_modality=True)
-    check(f"{nm} 3 by modality: several modalities, at most 3 each, ranks restart", bm["Modality"].nunique() > 1
-          and bm.groupby("Modality").size().max() <= 3 and bm.groupby("Modality")["Rank"].min().eq(1).all(), f"{sorted(bm['Modality'].unique())}")
-    check(f"{nm} 3 by modality: sorted within each modality",
-          all(p["WU per hour"].is_monotonic_increasing if bottom else p["WU per hour"].is_monotonic_decreasing for _, p in bm.groupby("Modality")))
-    one = tiles.exam_speed(mine, cfg, 3, bottom=bottom, by_modality=False)
-    check(f"{nm} 3 all together: exactly 3 rows, ranked 1-3", len(one) == 3 and one["Rank"].tolist() == [1, 2, 3])
-    check(f"{nm} 3: no chest X-ray and every exam has enough reads",
-          not (bm["ExamDescription"].str.contains("chest", case=False) & bm["Modality"].isin(cfg["chest_xr_modalities"])).any()
-          and (bm["Reads"] >= cfg["min_reads"]).all())
-hi_all = tiles.exam_speed(mine, cfg, 3, by_modality=False)["WU per hour"].iloc[0]
-check("the single table's best exam is the best of the per-modality winners", abs(hi_all - tiles.exam_speed(mine, cfg, 3)["WU per hour"].max()) < 1e-9)
-check("a reader with too few timed reads gets an empty ranking",
-      tiles.exam_speed(access.own_rows(access.User("demo_rad13", "member", "demo_rad13"), cfg).pipe(ldb.with_basis, "ReportDate"), cfg).empty)
-
 # ---- audit log
 with tempfile.TemporaryDirectory() as td:
     c2 = {**cfg, "audit_log": str(Path(td) / "a.csv")}

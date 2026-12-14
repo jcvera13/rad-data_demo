@@ -29,7 +29,7 @@ def norm(s) -> str:
     return "" if s is None or pd.isna(s) else re.sub(r"\s+", " ", str(s)).strip().lower()
 
 
-def read_reference(src, suffix: str, blank: str | None = None) -> pd.DataFrame:
+def read_reference(src, suffix: str, blank: str | None = None, *, wu_header: str | None = None) -> pd.DataFrame:
     """Read the reference sheet (.xlsx or delimited text). Headers are matched by name or alias
     (wrvu/workunit/wu, part/body part); with no 'exam' header the first column is used. Extra columns are kept.
     Text blanks stay empty (NaN) unless `blank` gives a label; '***' placeholders in number columns become NaN."""
@@ -41,7 +41,16 @@ def read_reference(src, suffix: str, blank: str | None = None) -> pd.DataFrame:
         raw = pd.read_excel(src, dtype=str)
     raw.columns = [str(c).strip().lower() for c in raw.columns]
     ren = {}
+    if wu_header is not None:
+        wu = wu_header.strip().lower()
+        if wu not in raw or wu in ALIASES["exam"]:
+            raise ValueError("Approved work-unit column is missing or invalid.")
+        if wu != "wrvu" and "wrvu" in raw:
+            raw = raw.drop(columns="wrvu")
+        ren[wu] = "wrvu"
     for key, names in ALIASES.items():
+        if key == "wrvu" and wu_header is not None:
+            continue
         hit = next((c for c in raw.columns if c in names and c not in ren), None)
         if hit:
             ren[hit] = key

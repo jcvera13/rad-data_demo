@@ -11,11 +11,12 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 import pandas as pd
+from localdb import has_time as timestamp_has_time
 
 
 @dataclass
 class Result:
-    kind: str                                   # line | bars | range | heatmap | table | blocked
+    kind: str                                   # trend | bars | heatmap | table | lookup | blocked
     frames: dict = field(default_factory=dict)  # name -> DataFrame
     note: str = ""
 
@@ -96,40 +97,13 @@ def mix(df: pd.DataFrame, cfg: dict, ref=None) -> Result:
     return Result("bars", frames, note)
 
 
-# 3 ---------------------------------------------------------------- productivity range
-def productivity_range(df: pd.DataFrame, cfg: dict, ref=None) -> Result:
-    t = df[df["JobMins"] > 0]
-    per = t.groupby("Radiologist").agg(Exams=("JobMins", "size"), WU=("WorkUnits", "sum"), Mins=("JobMins", "sum"))
-    per = per[per["Exams"] >= cfg["min_cell"]]
-    if len(per) < cfg["min_readers"]:
-        return _blocked(f"Only {len(per)} reader(s) have at least {cfg['min_cell']} timed exams in this range; "
-                        f"at least {cfg['min_readers']} are needed.")
-    per["WU per hour"] = per["WU"] / (per["Mins"] / 60)
-    per["Min per WU"] = per["Mins"] / per["WU"].where(per["WU"] > 0)
-    rows = [{"Metric": m, "Median": per[m].median(), "Lower quartile": per[m].quantile(.25),
-             "Upper quartile": per[m].quantile(.75), "Readers": int(per[m].notna().sum())}
-            for m in ("WU per hour", "Min per WU")]
-    return Result("range", {"Spread": pd.DataFrame(rows).round(2)},
-                  "Median and middle half of readers only; no individual is shown, and no minimum or maximum.")
-
-
-def position(value: float, row) -> str:
-    if pd.isna(value):
-        return "not enough timed exams"
-    if value < row["Lower quartile"]:
-        return "below the middle half of readers"
-    if value > row["Upper quartile"]:
-        return "above the middle half of readers"
-    return "inside the middle half of readers"
-
-
 # 4 ---------------------------------------------------------------- when exams arrive
 def arrival(df: pd.DataFrame, cfg: dict, ref=None) -> Result:
     """When exams become available for review on PACS (StudyDateTime), by weekday and hour. Needs a StudyDateTime with a time of day;
     rows whose study date came from a fallback column, or has only a day, are left out."""
     if (b := _enough_readers(df, cfg)):
         return b
-    o = df[(df["StudySource"] == "StudyDateTime") & df["Study"].notna() & (df["Study"] != df["Study"].dt.normalize())]
+    o = df[(df["StudySource"] == "StudyDateTime") & df["Study"].notna() & timestamp_has_time(df["StudyDateTime"])]
     if o.empty:
         return _blocked("StudyDateTime has no time of day in this data, so the hour an exam became available is unknown.")
     h = (o.assign(Weekday=o["Study"].dt.day_name(), Hour=o["Study"].dt.hour)
@@ -188,11 +162,18 @@ def turnaround(df: pd.DataFrame, cfg: dict, ref=None) -> Result:
     if (b := _enough_readers(df, cfg)):
         return b
     d = df[df["StudySource"] == "StudyDateTime"].dropna(subset=["Study", "Modality"]).copy()
-    timed = d["Obs"].notna() & (d["Study"] != d["Study"].dt.normalize())
+    study_timed = timestamp_has_time(d["StudyDateTime"])
+    timed = d["Obs"].notna() & study_timed & timestamp_has_time(d["ObservationDateTime"])
     has_time = bool(len(d) and timed.mean() > 0.5)
     if has_time:
         d = d[timed]
-        d["TAT"] = (d["Obs"] - d["Study"]).dt.total_seconds() / 3600
+        if {"StudyInstantUTC", "ObservationInstantUTC"} <= set(d.columns):
+            study = pd.to_datetime(d["StudyInstantUTC"], utc=True, format="mixed")
+            observation = pd.to_datetime(d["ObservationInstantUTC"], utc=True, format="mixed")
+        else:
+            study, observation = d["Study"], d["Obs"]
+        d["TAT"] = (observation - study).dt.total_seconds() / 3600
+        d = d.dropna(subset=["TAT"])
         unit = "hours"
     else:
         d = d.dropna(subset=["Report"])
@@ -205,7 +186,7 @@ def turnaround(df: pd.DataFrame, cfg: dict, ref=None) -> Result:
     d["Hour"] = d["Study"].dt.hour
     frames = {"By modality": _tat_table(d, "Modality", cfg, unit).sort_values("Exams", ascending=False),
               "By facility": _tat_table(d.dropna(subset=["Facility"]), "Facility", cfg, unit).sort_values("Exams", ascending=False),
-              "By hour available": _tat_table(d.dropna(subset=["Study"]), "Hour", cfg, unit)}
+              "By hour available": _tat_table(d.loc[study_timed.reindex(d.index)], "Hour", cfg, unit)}
     note = f"Turnaround = available for review (StudyDateTime) to report finalized (ObservationDateTime), in {unit}. "
     if not has_time:
         note += "Study or report times of day are missing, so it is counted in calendar days from the study date to the sign date (0 = signed the same day). "
@@ -383,11 +364,6 @@ def filter_lookup(t: pd.DataFrame, text: str = "", filters: dict | None = None, 
 
 
 # ---------------------------------------------------------------- personal benchmarks (My data page, one reader's own rows)
-def is_chest_xr(df: pd.DataFrame, cfg: dict) -> pd.Series:
-    mods = {m.upper() for m in cfg.get("chest_xr_modalities", ["CR", "DX", "XR"])}
-    return df["Modality"].str.upper().isin(mods) & df["ExamDescription"].str.contains("chest", case=False, na=False)
-
-
 def last_months(d: pd.DataFrame, months: int = 3) -> pd.DataFrame:
     """The user's own rows in the last N calendar months, ending at their newest exam."""
     end = d["Day"].max()
@@ -403,36 +379,6 @@ def top_exams(d: pd.DataFrame, n: int = 10) -> pd.DataFrame:
     return g.rename(columns={"WU": "Work units", "AvgMin": "Avg read min"})
 
 
-def exam_speed(d: pd.DataFrame, cfg: dict, k: int = 3, bottom: bool = False, by_modality: bool = True) -> pd.DataFrame:
-    """The k exams with the highest (or lowest) own WU per hour.
-
-    by_modality=True  -> k per modality (Rank restarts in each), modalities ordered by how much the reader reads them
-    by_modality=False -> k across all exams in one table
-    Chest X-rays are left out. An exam needs at least min_reads timed reads to be ranked.
-    'Vs my average' compares with the reader's own WU/hr in the same group (that modality, or all included exams).
-    """
-    t = d[(d["JobMins"] > 0) & ~is_chest_xr(d, cfg)].dropna(subset=["ExamDescription", "Modality"])
-    cols = ["Rank", "Modality", "ExamDescription", "Reads", "WU per hour", "Vs my average"]
-    if t.empty:
-        return pd.DataFrame(columns=cols)
-    order = list(t["Modality"].value_counts().index)
-    hrs = lambda x: x["WorkUnits"].sum() / (x["JobMins"].sum() / 60)
-    base_mod = t.groupby("Modality").apply(hrs, include_groups=False)
-    base_all = hrs(t)
-    g = t.groupby(["Modality", "ExamDescription"]).agg(Reads=("JobMins", "size"), WU=("WorkUnits", "sum"), Mins=("JobMins", "sum")).reset_index()
-    g = g[g["Reads"] >= cfg.get("min_reads", 5)]
-    if g.empty:
-        return pd.DataFrame(columns=cols)
-    g["WU per hour"] = g["WU"] / (g["Mins"] / 60)
-    g["_base"] = g["Modality"].map(base_mod) if by_modality else base_all
-    g["Vs my average"] = (100 * (g["WU per hour"] / g["_base"] - 1)).round(0)
-    g["_m"] = g["Modality"].map({m: i for i, m in enumerate(order)})
-    g = g.sort_values(["_m", "WU per hour"] if by_modality else ["WU per hour"], ascending=[True, bottom] if by_modality else [bottom])
-    g = g.groupby("Modality", sort=False).head(k) if by_modality else g.head(k)
-    g["Rank"] = g.groupby("Modality").cumcount() + 1 if by_modality else range(1, len(g) + 1)
-    return g[cols].round(2).reset_index(drop=True)
-
-
 @dataclass(frozen=True)
 class Tile:
     id: str
@@ -444,7 +390,6 @@ class Tile:
 TILES = (
     Tile("workload", "Produced vs read", "Is the group reading as much as it produces? Weekly WU by study date vs sign date, by modality, over the last {days} days.", workload_trend),
     Tile("mix", "Modality and facility mix", "Where does the work come from: WU by modality and by facility.", mix),
-    Tile("productivity", "Productivity range", "What is the typical WU per hour and minutes per WU, and how wide is the spread?", productivity_range),
     Tile("arrival", "When exams arrive", "Which weekdays and hours do exams become available for review, to inform scheduling?", arrival),
     Tile("late", "Late signs and corrections", "How many exams are reported in a later month than they were studied?", late_signs),
     Tile("gaps", "Dictionary gaps", "Which frequent exams have no WU value or no lookup match, ranked by how many exams they affect?", dictionary_gaps),

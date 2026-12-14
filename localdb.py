@@ -11,6 +11,12 @@ COLUMNS = ("CPT", "Modality", "Facility", "ExamCode", "ExamDescription", "Radiol
            "JobTimeMins", "StudyDateTime", "WorkRVU", "WorkUnits")
 REQUIRED = ("Modality", "Radiologist", "StudyDateTime", "WorkUnits")  # extra columns are fine; missing optional ones are filled empty
 NUMERIC = ("JobTimeSecs", "JobTimeMins", "WorkRVU", "WorkUnits")
+RELEASE_ALIASES = {
+    "cpt": "CPT", "modality": "Modality", "facility": "Facility", "examcode": "ExamCode",
+    "examdescription": "ExamDescription", "radiologist": "Radiologist", "accessionnumber": "AccessionNumber",
+    "observationdatetime": "ObservationDateTime", "reportdate": "ReportDate", "reportyearmonth": "ReportYearMonth",
+    "CreateReadDurationSecs": "JobTimeSecs", "CreateReadDurationMins": "JobTimeMins", "ExamValue": "WorkUnits",
+}
 
 
 _TZ = r"(\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)\s*(?:Z|[+-]\d{2}(?::?\d{2})?)$"
@@ -83,6 +89,11 @@ def month_only(s: pd.Series) -> pd.Series:
     return d.str.match(r"^\d{4}[-/]\d{1,2}$").fillna(False).astype(bool)
 
 
+def has_time(s: pd.Series) -> pd.Series:
+    """Use source precision so a genuine 00:00 differs from a date-only value."""
+    return _strip(s).str.contains(r"[ T]\d{1,2}:\d{2}", na=False, regex=True)
+
+
 def csv_safe(df: pd.DataFrame) -> pd.DataFrame:
     """Neutralise spreadsheet formula injection in text cells."""
     df = df.copy()
@@ -114,7 +125,9 @@ def validate(path: str | Path, table: str | None = None) -> str:
             con.close()
     except sqlite3.Error as e:
         raise ValueError(f"not a readable SQLite file: {e}") from e
-    miss = [c for c in REQUIRED if c not in have]
+    release = "ExamValue" in have and "modality" in have
+    required = (*RELEASE_ALIASES, "WorkRVU") if release else REQUIRED
+    miss = [c for c in required if c not in have]
     if miss:
         raise ValueError("missing required column(s): " + ", ".join(miss))
     return t
@@ -135,6 +148,14 @@ def load(path: str, table: str | None = None, fallback: bool = True) -> pd.DataF
         df = pd.read_sql_query(f'SELECT * FROM "{t}"', con)
     finally:
         con.close()
+    if "ExamValue" in df and "modality" in df:
+        df = df.rename(columns=RELEASE_ALIASES)
+    return normalize(df, fallback=fallback)
+
+
+def normalize(df: pd.DataFrame, fallback: bool = True) -> pd.DataFrame:
+    """Prepare the same reporting fields for SQLite fixtures and approved imports."""
+    df = df.copy()
     for c in COLUMNS:
         if c not in df:
             df[c] = None

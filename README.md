@@ -1,6 +1,6 @@
 # rad-data (local prototype)
 
-A runnable local version of the web app in the migration plan: a landing page with ten anonymised tiles, a
+A runnable local version of the web app in the migration plan: a landing page with nine anonymised tiles, a
 **My data** pathway (own exams only) and an **Admin** pathway (whole group, real reader IDs, no accession number).
 It builds on the existing examaudit pieces: the 16-column exam table, `localdb.py` (date cleaning, fallback, quality checks)
 and `examcalc.py` (lookup matching). The demo data is fabricated.
@@ -8,14 +8,19 @@ and `examcalc.py` (lookup matching). The demo data is fabricated.
 ## Try it
 
 ```
-pip install -r requirements.txt
-python make_demo_db.py        # fabricated database and lookup in demo/
-python checks.py              # access-rule and tile checks, all should PASS
-streamlit run app.py
+uv sync --locked
+uv run python make_demo_db.py  # fabricated database and lookup in demo/generated/
+uv run python checks.py       # existing access-rule and tile checks
+uv run python -m pytest -q    # report import, data access and metric tests
+uv run streamlit run app.py
 ```
 
 Pick who you are in the sidebar ("Sign in as"): `demo_rad01` is a member, `demo_rad02` is an admin who is also a reader,
-`demo_office` is an admin with no reader ID, `unmapped.person` gets no data. Shortcut for testing: `?as=demo_rad01&tile=gaps&days=90`.
+`demo_admin` is an admin with no reader ID, `unmapped.person` gets no data. Shortcut for testing: `?as=demo_rad01%28member%29&tile=gaps&days=90`.
+
+## Report-fed pilot
+
+The first production release consumes scheduled CSV snapshots from the existing warehouse. See the [pilot runbook](deploy/README.md) for the reporting database, CSV contract, OIDC setup, and release gates. The synthetic demo retains the original ten-tile workflow.
 
 ## Files
 
@@ -24,7 +29,7 @@ Pick who you are in the sidebar ("Sign in as"): `demo_rad01` is a member, `demo_
 | `app.py` | Pages: Home (tiles), My data, Admin. Admin is only in the menu for admins and refuses anyone else |
 | `access.py` | Sign-in, config, and the one place that decides which rows each person gets; accession hashing; audit log |
 | `tiles.py` | The tile queries as plain pandas, with the anonymity rules (also testable without Streamlit) |
-| `rad_data.json` | Demo config. `rad_data.example.json` is the template for real use |
+| `rad_data.json` | Demo configuration. `rad_data.production.example.json` is the production template |
 | `localdb.py`, `examcalc.py` | Unchanged from examaudit |
 | `make_demo_db.py`, `checks.py` | Fabricated data and the checks |
 | `.streamlit/` | Local server settings; `secrets.toml.example` for single sign-on later |
@@ -33,7 +38,7 @@ Pick who you are in the sidebar ("Sign in as"): `demo_rad01` is a member, `demo_
 
 - **Member:** only rows where `Radiologist` equals their mapped reader ID. **Admin:** all rows, real IDs (anonymise toggle off by default). **Unmapped login:** no data at all.
 - **Accession:** replaced by a keyed one-way hash when the file is read; no page can show it. Set `RAD_DATA_HASH_KEY` for real use.
-- **My data (benchmarks against yourself):** your last 3 months (window ends at your newest exam, ignores the sidebar range). A drop-down sets the list of most-read exam descriptions to 5, 10, 20 or 30. Top 3 / Bottom 3 / Both exams by WU per hour can be shown per modality (top 3 CR, top 3 CT, top 3 MR...) or joined into one ranked table. Chest X-rays are excluded (`chest_xr_modalities`, default CR/DX/XR with "chest" in the description). An exam needs `min_reads` (5) timed reads to be ranked. "Vs my average" compares with your own WU/hr in the same modality (or in all included exams for the single table).
+- **My Data:** View your most-read exam descriptions over the last three months, ending on your newest exam date. Choose 5, 10, 20, or 30 descriptions. The sidebar date range does not affect this list. Reports show WU and recorded read hours separately.
 - **Tiles:** group totals only; readers shown as R01...; any view comparing readers needs `min_readers` (5); any cell under `min_cell` (10) exams is hidden or merged into Other.
 - **Audit log** (`audit_log.csv`): sign-ins, admin page views, every export; a row-level admin export needs a typed reason.
 - **Default range** is 180 days ending at the newest exam in the database (set `default_days`).
@@ -60,3 +65,53 @@ Pick who you are in the sidebar ("Sign in as"): `demo_rad01` is a member, `demo_
 - **My data layout:** a Minimalist / Verbose toggle at the top of My data. Verbose is the full page (default). Minimalist shows only the five headline numbers, My work units per week and My modality mix; the choice lasts for the browser session.
 - **Admin > Assignment vs read:** named table of exams read, WU read, picked up (read an exam assigned to someone else) and assigned to them but read by others. Uses the `AssignedTo` column (Merge PACS Assignment).
 - **AssignedTo privacy:** never sent to members; admins see real IDs; group views map it with the same R01... aliases as Radiologist.
+
+## Build a dated SQLite release from rad_cycle and PACS
+
+Run the workflow on the machine authorized to access the internal PHP reports and hold
+group radiology data. Copy `radfetch.example.json` to `radfetch.local.json` and set
+`root` to the approved storage location. Configure the source database, the optional
+`seed_cache`, and both reference files. Paths are relative to the config file and may
+also be absolute. Set `seed_cache` to `null` to start without a cache.
+
+- `inbox/cycle/` accepts additional UTF-8 CSV exports with `AccessionNumber`, `SignedBy`,
+  `Modality`, `ExamCode`, `ExamDesc`, `DictationDate`, `CreateReadDurationSecs`, and
+  `CreateReadDurationMins`. Keep accessions as text when exporting. Each CSV is validated
+  separately. Exact exam duplicates across the SQLite source and CSVs are counted once.
+- `inbox/reference/` is the default location for the approved exam CSV and work-unit
+  workbook. The CSV uses `ExamCode`, `CPT`, `WorkRVU`, and `WorkUnits`. The workbook uses
+  `Sheet1` with `exam`, `modality`, and `wu`. The workbook supplies missing exam values
+  and the CSV's `WorkUnits` serves as a cross-check.
+- Configure each PHP page with its historical report URL, POST date field, and date
+  verification column. A live-only Assigned endpoint cannot backfill Facility.
+  Use `ntlm` on macOS or `negotiate` for Windows integrated authentication.
+  With NTLM, set `domain` if needed and enter the password at the terminal prompt.
+
+```sh
+uv sync --locked
+uv run python radfetch.py -c radfetch.local.json check
+uv run python radfetch.py -c radfetch.local.json run
+```
+
+`check` makes no PHP requests. It validates inputs and shows the page-day gaps,
+including pages that lack historical settings. Its exit code reflects input
+validation. `run` fetches missing or failed days and prompts for group authorization
+before doing so. Pass `--confirm-group` only when the run is already authorized. Both
+commands infer the fetch window from `DictationDate`. Override either bound with
+`--from YYYY-MM-DD` or `--to YYYY-MM-DD`. These flags control PHP coverage. The release
+retains the full exam population in the configured source database and cycle CSVs.
+
+The first run copies the seed into `state/radfetch_group.db`. Later runs reuse that
+cache and skip verified days. Cached page-days outside the fetch window can still
+enrich matching exams. An incomplete completed-report window normally produces only
+a report in `state/failures/`. Pass `--allow-incomplete` to publish from verified
+cached days anyway. Missing Facility data is accounted for in the release report.
+The report records counts and input fingerprints without accession numbers or
+credentials. The config snapshot omits endpoint URLs and authentication domain.
+
+Each release under `releases/YYYY-MM-DD_HHMMSS/` contains `rad_data.db`, `config.json`,
+and one dated JSON report. Point the local rad-data config's `database` setting at
+that `rad_data.db`. To roll back, point it at an earlier release's database. The loader
+also accepts the previous SQLite schema. The release format does not contain a PACS
+study-availability timestamp, so arrivals and turnaround still exclude rows that
+only have a report-time fallback.

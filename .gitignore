@@ -7,3 +7,12 @@ rad_data.local.json
 
 analyst/analyst_audit.csv
 demo/radfetch_demo.db
+.venv/
+.pytest_cache/
+demo/generated/
+rad_data.production.json
+snapshot-contract.local.json
+
+/masked_sample.csv
+/radfetch.local.json
+/radfetch-data/

@@ -1,5 +1,6 @@
 {
-  "_note": "Copy to rad_data.json and edit. Relative paths are relative to this file. Never commit real user IDs.",
+  "_note": "Local synthetic testing only. For deployment use rad_data.production.example.json.",
+  "environment": "demo",
   "database": "C:/rad-data/exams.db",
   "reference": "C:/rad-data/ReferenceData.csv",
   "audit_log": "C:/rad-data/audit_log.csv",

@@ -8,6 +8,12 @@ Rad-Data should make examination-level data easier to explore, validate, and rep
 
 The application should evolve incrementally. It should remain useful as a local or self-hosted application and should not depend on completion of the longer-term enterprise data platform.
 
+### Approved pilot target
+
+Keep the existing Streamlit application and launch My Data and Admin for a small internal cohort. The separate on-premises SQL Server reporting database receives only the monthly Fluency CSV during the pilot. SQLite supports synthetic development and tests. Use the confirmed `AccessionNumber` and `ExamCode` pair as the interim billable exam key and date-only `ReportDate` for reporting ranges. The production cadence request is weekly.
+
+Require enterprise OIDC with group claims, SQL Server row-level security for member access, and a read-only application database account. Use separate authorized paths for audit writes and rollback. Keep the other tiles in the prototype until the pilot figures reconcile. All exports remain disabled for the pilot. Later approved exports are aggregate-only and exclude accession numbers. See [PLANS.md](PLANS.md) for the decision record.
+
 ## 2. Primary goals
 
 ### Goal 1 — Preserve and improve examination-level productivity analytics
@@ -171,6 +177,15 @@ Develop the project in stages. Do not attempt to build the entire enterprise int
 - Evaluate Google Cloud services for appropriate storage and analytical workloads.
 
 **Outcome:** A documented integration architecture and validated proof of concept, with implementation decisions based on actual requirements and available interfaces.
+
+### Current delivery status
+
+- **Phase 1 · Verified locally.** The locked environment, synthetic fixture, and My Data and Admin regression checks passed. The SQL Server integration test passed locally in Docker. GitHub Actions remains unverified for this uncommitted worktree.
+- **Phase 2 · Import and quarantine review verified locally with synthetic data.** The importer validates and promotes snapshots, retains record versions, records changed fields, and surfaces freshness and source-window gaps. The product owner can list pending cases and record a reasoned retire or restore decision. Reappearing exams stay excluded until restored, and retired exams stay excluded in subsequent imports. Each decision preserves prior releases and the original CSV refresh time. Local regression checks and the disposable SQL Server integration test passed, including reviewer permissions and restricted access to decision records. The queue calculates review dates using Pacific weekdays. Operators apply the organization’s holiday calendar for the five-business-day requirement. See the [quarantine review runbook](deploy/README.md#resolve-a-quarantined-exam).
+- **Phase 2 · Full reconciled extract imported into disposable SQL Server.** All 49,975 rows for July 1–September 30, 2026 passed manifest validation and were promoted. Stored CPT values matched the CSV in both the SQL text column and the version payload, including 467 rows across 13 letter codes. The reconciled file had no missing modalities or duplicate accession–exam code pairs. The manifest was generated locally for this reconciled copy. No production database was contacted.
+- **Phase 2 acceptance · Open.** Timestamp and key validation are conditionally approved. The corrected extract passed import validation. Producer confirmation of timestamp semantics, particularly the timezone of naive StudyDateTime values, and sign-off on the source-key findings and correction rules remain pending. The reconciliation criteria are approved and the closed-month comparison remains outstanding. Counts must match after documented exclusions, WU must be within the greater of 0.5% or 1 WU, and read hours within the greater of 1% or 1 hour. Record a cause for every residual difference. The quarantine, retention, and delivery workflow is approved. Retention enforcement and its purge dry run, plus the end-to-end scheduler, alert, and failure-case demonstration, remain outstanding. The shared alert mailbox and backup are due at final production.
+- **Phase 3 · Pilot gate open.** Existing application scaffolding has OIDC checks and reader-scoped queries. The current role mapping is configuration-based and the reporting credential can write audit events. The approved enterprise group mapping, database-enforced row isolation, read-only app role, separate audit and rollback paths, and real staging verification remain open. No pilot deployment has been verified.
+- **Later work · Deferred.** Prototype productivity, arrival, and turnaround views exist. Release approved group reports and aggregate exports only after reconciliation and disclosure review. Treat PHP-table enrichment, QGenda and staffing analysis, and any cloud or direct-source integration as separate approved work. The full legacy ExamAudit workflow remains a longer-term goal.
 
 ## 5. Measures of success
 

@@ -2,7 +2,7 @@
 """rad-data - local prototype of the web app described in the migration plan.
 
 Run:   streamlit run app.py
-Pages: Home (ten anonymised tiles), My data (own exams only), Admin (whole group, real IDs; admins only).
+Pages: Home (nine anonymised tiles), My data (own exams only), Admin (whole group, real IDs; admins only).
 Config: rad_data.json (paths, thresholds, who is member/admin). Demo data: python make_demo_db.py
 Builds on the examaudit pieces: localdb.py (schema, date cleaning, quality checks) and examcalc.py (lookup matching).
 """
@@ -20,10 +20,16 @@ import access
 import examcalc as ec
 import localdb as ldb
 import re
+import report_store
 import tiles
 
 st.set_page_config(page_title="rad-data", layout="wide")
-cfg = access.load_config()
+try:
+    cfg = access.load_config()
+except (ValueError, TypeError, AttributeError, OSError):
+    st.error("Rad-Data configuration is invalid. Contact the Rad-Data operator.")
+    st.stop()
+PRODUCTION = cfg["environment"] == "production"
 if cfg.get("demo"):
     st.warning("DEMO: every exam, reader and accession number here is fabricated. Never upload real data to this app.", icon=":material/science:")
 user = access.resolve_user(cfg)
@@ -31,21 +37,41 @@ if user.role == "none":
     st.title("rad-data")
     st.error("Your sign-in is not linked to a radiologist ID or an admin role, so no data is shown. Please contact an admin.")
     st.stop()
-st.sidebar.caption(f"Signed in as **{user.login}** ({user.role})")
+st.sidebar.caption(f"Signed in ({user.role})" if PRODUCTION else f"Signed in as **{user.login}** ({user.role})")
 access.audit_once(cfg, user, "sign-in")
+if PRODUCTION:
+    with access.reporting_db() as db:
+        release = report_store.metadata(db)
+    if release is None:
+        st.info("Reporting is waiting for its first validated snapshot.")
+        st.stop()
+    cfg["release_id"] = release.release_id
+    st.sidebar.caption(f"Data through {release.window_end:%Y-%m-%d}")
+    st.sidebar.caption(f"Latest snapshot {release.window_start:%Y-%m-%d} to {release.window_end:%Y-%m-%d}")
+    st.sidebar.caption(f"Last successful refresh {release.refreshed_at}")
+    if release.first_report and release.last_report:
+        st.sidebar.caption(f"Reports available {release.first_report:%Y-%m-%d} to {release.last_report:%Y-%m-%d}")
 BASIS = "ReportDate"   # every date range and trend uses the sign (report) date; study date appears only in "produced"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
 # ---------------------------------------------------------------- helpers
 @st.cache_resource(show_spinner=False)
-def _reference(path: str, stamp: float):
-    return ec.Reference(ec.read_reference(path, Path(path).suffix.lower()))
+def _reference(path: str, stamp: float, wu_header: str | None):
+    return ec.Reference(ec.read_reference(path, Path(path).suffix.lower(), wu_header=wu_header))
 
 
 def reference():
     p = Path(cfg["reference"]) if cfg.get("reference") else None
-    return _reference(str(p), p.stat().st_mtime) if p and p.is_file() else None
+    if p and p.is_file():
+        try:
+            return _reference(str(p), p.stat().st_mtime, cfg.get("reference_wu_header"))
+        except (ValueError, OSError):
+            if PRODUCTION:
+                st.warning("The approved WU reference is unavailable.")
+                return None
+            raise
+    return None
 
 
 def pick_range(days: pd.Series, key: str):
@@ -73,8 +99,36 @@ def pick_range(days: pd.Series, key: str):
 
 
 def csv_button(label: str, df: pd.DataFrame, name: str, detail: str):
-    st.download_button(label, ldb.csv_safe(df).to_csv(index=False).encode("utf-8-sig"), f"{name}.csv", "text/csv",
-                       key=f"dl_{name}", on_click=access.audit, args=(cfg, user, "export", detail))
+    download(label, lambda: ldb.csv_safe(df).to_csv(index=False).encode("utf-8-sig"),
+             f"{name}.csv", "text/csv", detail)
+
+
+def download(label, build, filename, mime, detail):
+    if PRODUCTION:
+        if not cfg.get("summary_exports_enabled"):
+            return
+        if not st.button(f"Prepare {filename}", key=f"prepare_{filename}"):
+            return
+        try:
+            current_cfg = access.load_config()
+        except (ValueError, TypeError, AttributeError, OSError):
+            st.error("Export access is no longer available.")
+            return
+        current = access.production_identity(current_cfg, st.user.to_dict())
+        if current != user or not current_cfg.get("summary_exports_enabled"):
+            st.error("Export access is no longer available.")
+            return
+        with access.reporting_db() as db:
+            active = report_store.metadata(db)
+        if active is None or active.release_id != cfg["release_id"]:
+            st.info("The reporting snapshot changed. Refresh and prepare the export again.")
+            return
+        payload = build()
+        access.audit(current_cfg, current, "export-issued", detail)
+        st.download_button(label, payload, filename, mime, key=f"dl_{filename}")
+    else:
+        st.download_button(label, build(), filename, mime, key=f"dl_{filename}",
+                           on_click=access.audit, args=(cfg, user, "export", detail))
 
 
 def show_lookup(res: tiles.Result, name: str):
@@ -89,7 +143,7 @@ def show_lookup(res: tiles.Result, name: str):
             chosen[c] = cols[i % len(cols)].multiselect(c, sorted(t[c].dropna().unique()), key=f"lk_{c}_{name}")
         lo, hi = float(t["WU"].min()), float(t["WU"].max())
         wu = cols[len(cats) % len(cols)].slider("WU range", lo, hi, (lo, hi), step=0.01, key=f"lk_wu_{name}") if hi > lo else (lo, hi)
-        only_read = st.checkbox("Only exams read in the chosen dates", key=f"lk_read_{name}")
+        only_read = "Reads in range" in t and st.checkbox("Only exams read in the chosen dates", key=f"lk_read_{name}")
     x = tiles.filter_lookup(t, text, chosen, None if wu == (lo, hi) else wu)
     if only_read:
         x = x[x["Reads in range"].isna() | (x["Reads in range"] > 0)]
@@ -149,14 +203,6 @@ def show_result(res: tiles.Result, name: str):
             a, b = st.columns([2, 1])
             a.bar_chart(f[["WorkUnits"]])
             b.dataframe(f.round(1), width="stretch")
-        elif res.kind == "range":
-            st.dataframe(f, hide_index=True, width="stretch")
-            for _, r in f.iterrows():
-                one = pd.DataFrame([r])
-                band = alt.Chart(one).mark_bar(height=14, opacity=0.35).encode(
-                    y=alt.Y("Metric:N", title=None), x=alt.X("Lower quartile:Q", title=r["Metric"]), x2=alt.X2("Upper quartile:Q"))
-                mid = alt.Chart(one).mark_tick(thickness=3, size=22).encode(y="Metric:N", x="Median:Q")
-                st.altair_chart((band + mid).properties(height=60), width="stretch")
         elif res.kind == "heatmap":
             st.altair_chart(alt.Chart(f).mark_rect().encode(
                 x=alt.X("Hour:O"), y=alt.Y("Weekday:O", sort=DAYS), color=alt.Color("Exams:Q", scale=alt.Scale(scheme="blues")),
@@ -175,6 +221,17 @@ def _close_tile():
 
 def home():
     st.title("rad-data")
+    if PRODUCTION:
+        if cfg.get("group_summary_enabled"):
+            summary = access.group_summary(user, cfg)
+            st.subheader("Group work units by report month and modality")
+            if summary.empty:
+                st.info("No report cells meet the group disclosure thresholds.")
+            else:
+                st.dataframe(summary, hide_index=True, width="stretch")
+        else:
+            st.info("Use My data to view your exam productivity.")
+        return
     st.caption(f"Group views, anonymised: readers are never named, any view that compares readers needs at least "
                f"{cfg['min_readers']} of them, and any cell with fewer than {cfg['min_cell']} exams is hidden.")
     d = ldb.with_basis(access.group_rows(cfg), BASIS)
@@ -201,6 +258,19 @@ def home():
             st.info("No exams in this range.")
         else:
             show_result(tile.compute(d, cfg, reference()), tile.id)
+
+
+def approved_reference():
+    st.title("Exam reference")
+    ref = reference()
+    if ref is None:
+        st.info("An approved WU reference is unavailable.")
+        return
+    result = tiles.lookup_table(pd.DataFrame({"ExamDescription": []}), cfg, ref)
+    columns = ["Exam", "WU", "Modality", "Body part", "Contrast", "Log"]
+    table = result.frames["Reference"]
+    table = table[[c for c in columns if c in table]]
+    show_lookup(tiles.Result("lookup", {"Reference": table}), "approved_reference")
 
 
 # ---------------------------------------------------------------- page: my data
@@ -243,10 +313,6 @@ def my_data():
         st.info("No exams in this range.")
         st.stop()
     st.caption(f"Only your own exams ({user.reader}), {start:%Y-%m-%d} to {end:%Y-%m-%d}. Patient identifiers are never shown.")
-    t = d[d["JobMins"] > 0]
-    hours = t["JobMins"].sum() / 60
-    wu_hr = t["WorkUnits"].sum() / hours if hours else float("nan")
-    min_wu = t["JobMins"].sum() / t["WorkUnits"].sum() if t["WorkUnits"].sum() else float("nan")
     m = st.columns(5)
     m[0].metric("Exams", f"{len(d):,}")
     m[1].metric("Work units", f"{d['WorkUnits'].sum():,.1f}")
@@ -260,35 +326,11 @@ def my_data():
     st.subheader("My last 3 months")
     recent = tiles.last_months(all_own)
     st.caption(f"Compared with my own history, not the group: {recent['Day'].min():%Y-%m-%d} to {recent['Day'].max():%Y-%m-%d}, "
-               f"{len(recent):,} exams. This section ignores the date range in the sidebar. Exams need at least {cfg['min_reads']} timed reads to be ranked.")
+               f"{len(recent):,} exams. This section ignores the date range in the sidebar.")
     h1, h2 = st.columns([4, 1])
     n_top = h2.selectbox("Show", [5, 10, 20, 30], index=1, key="top_n", format_func=lambda v: f"Top {v}")
     h1.markdown(f"**Top {n_top} exams I read**")
     st.dataframe(tiles.top_exams(recent, n_top), hide_index=True, width="stretch")
-
-    st.markdown("**Exams by WU per hour**")
-    c1, c2 = st.columns(2)
-    which = c1.segmented_control("Show", ["Top 3", "Bottom 3", "Both"], default="Both", key="speed_which")
-    split = c2.segmented_control("Group", ["By modality", "All exams together"], default="By modality", key="speed_group")
-    which, split = which or "Both", split or "By modality"
-    by_mod = split == "By modality"
-    st.caption("Chest X-rays are left out. 'Vs my average' compares with my own WU per hour in the same modality"
-               if by_mod else "Chest X-rays are left out. 'Vs my average' compares with my own WU per hour across all these exams")
-    for bottom, title in ((False, "Top 3"), (True, "Bottom 3")):
-        if which != "Both" and which != title:
-            continue
-        tab = tiles.exam_speed(recent, cfg, 3, bottom=bottom, by_modality=by_mod)
-        st.markdown(f"**{title} exams by WU per hour{' in each modality' if by_mod else ''}**")
-        if tab.empty:
-            st.info("Not enough timed reads to rank exams.")
-            continue
-        tab = tab.assign(**{"Vs my average": tab["Vs my average"].map(lambda v: f"{v:+.0f}%")})
-        if by_mod:
-            for m, part in tab.groupby("Modality", sort=False):
-                st.caption(m)
-                st.dataframe(part.drop(columns="Modality"), hide_index=True, width="stretch")
-        else:
-            st.dataframe(tab, hide_index=True, width="stretch")
 
     mod = _week_and_mix(d)
 
@@ -303,12 +345,11 @@ def my_data():
 
     monthly = d.groupby("Month").agg(Exams=("WorkUnits", "size"), WorkUnits=("WorkUnits", "sum"), WorkRVU=("WorkRVU", "sum"),
                                      Hours=("JobMins", lambda s: s.sum() / 60)).round(2).reset_index()
-    st.download_button("Download my summary (.xlsx)", _summary_workbook({"Summary": pd.DataFrame(
+    download("Download my summary (.xlsx)", lambda: _summary_workbook({"Summary": pd.DataFrame(
         [("Reader", user.reader), ("From", f"{start}"), ("To", f"{end}"), ("Exams", len(d)), ("Work units", round(d["WorkUnits"].sum(), 2)),
-         ("Work RVU", round(d["WorkRVU"].sum(), 2)), ("WU per hour", round(wu_hr, 2)), ("Min per WU", round(min_wu, 2))],
+         ("Work RVU", round(d["WorkRVU"].sum(), 2)), ("Read time (hrs)", round(d["JobMins"].sum() / 60, 2))],
         columns=["Item", "Value"]), "By month": monthly, "By modality": mod.reset_index(), "Needs attention": fix}),
-        "my_summary.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        on_click=access.audit, args=(cfg, user, "export", "my-summary"))
+        "my_summary.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "my-summary")
 
 
 # ---------------------------------------------------------------- page: admin
@@ -317,6 +358,7 @@ def admin():
     if not user.is_admin:
         st.error("Admin access is required.")
         st.stop()
+    access.audit_once(cfg, user, "view", "admin")
     df = access.all_rows(user, cfg)
     if st.sidebar.checkbox("Anonymise readers (R01, R02...)", value=False,
                            help="For screen-sharing. Off by default because admins need real IDs."):
@@ -325,24 +367,24 @@ def admin():
     d = ldb.with_basis(df, BASIS)
     start, end = pick_range(d["Day"], "admin")
     d = tiles.in_range(d, start, end)
-    view = st.radio("View", ["Readers", "Assignment vs read", "Group trend", "Data coverage", "Data quality", "Export"], horizontal=True,
-                    label_visibility="collapsed")
+    views = ["Readers", "Assignment vs read", "Group trend", "Data coverage", "Data quality", "Export"]
+    if PRODUCTION:
+        views.insert(-1, "Reconciliation")
+        if cfg.get("reference"):
+            views.insert(-1, "Lookup check")
+    view = st.radio("View", views, horizontal=True, label_visibility="collapsed")
     access.audit_once(cfg, user, "view", f"admin:{view}")
-    st.caption("Whole group, real reader IDs. AccessionNumber is replaced by a one-way hash and never shown. Page views and exports are logged.")
+    if not PRODUCTION:
+        st.caption("Whole group, real reader IDs. AccessionNumber is replaced by a one-way hash and never shown. Page views and exports are logged.")
     if d.empty and view != "Data coverage":
         st.info("No exams in this range.")
         return
 
     if view == "Readers":
-        t = d[d["JobMins"] > 0]
         g = d.groupby("Radiologist").agg(Exams=("WorkUnits", "size"), WU=("WorkUnits", "sum"), RVU=("WorkRVU", "sum"),
-                                         Days=("Day", "nunique"))
+                                         Days=("Day", "nunique"), Hours=("JobMins", lambda s: s.sum() / 60))
         g["Weekend exam %"] = (100 * d.assign(w=d["Day"].dt.dayofweek >= 5).groupby("Radiologist")["w"].mean()).round(1)
-        tt = t.groupby("Radiologist").agg(Hours=("JobMins", lambda s: s.sum() / 60), TWU=("WorkUnits", "sum"))
-        g = g.join(tt)
-        g["WU / hour"] = g["TWU"] / g["Hours"]
-        g["Min / WU"] = g["Hours"] * 60 / g["TWU"].where(g["TWU"] > 0)
-        g = g.drop(columns="TWU").round(2).sort_values("WU", ascending=False).reset_index()
+        g = g.round(2).sort_values("WU", ascending=False).reset_index()
         st.dataframe(g, hide_index=True, width="stretch")
         csv_button("Download readers (.csv)", g, "admin_readers", "admin:readers")
     elif view == "Assignment vs read":
@@ -383,15 +425,28 @@ def admin():
             st.dataframe(gaps[["Day", "Exams"]], hide_index=True)
     elif view == "Data quality":
         q = ldb.quality(df)
+        if PRODUCTION:
+            q.pop("Same accession + CPT + radiologist (may be legitimate)")
+            q["Recorded read time over two hours"] = df[df["JobMins"] > 120]
         st.dataframe(pd.DataFrame({"Check": list(q), "Rows": [len(v) for v in q.values()]}), hide_index=True, width="stretch")
         pick = st.selectbox("Show rows for", [k for k, v in q.items() if len(v)] or ["(none)"])
         if pick in q:
-            st.dataframe(q[pick].drop(columns=["AccessionNumber"]).head(200), hide_index=True)
+            cols = [c for c in (*ldb.COLUMNS, "AssignedTo", "StudySource") if c != "AccessionNumber"]
+            st.dataframe(q[pick][cols].head(200), hide_index=True)
+    elif view == "Reconciliation":
+        g = report_store.reconciliation(d)
+        st.dataframe(g, hide_index=True, width="stretch")
+        csv_button("Download reconciliation (.csv)", g, "admin_reconciliation", "admin:reconciliation")
+    elif view == "Lookup check":
+        show_result(tiles.lookup_check(d, cfg, reference()), "admin_lookup")
     else:
         by = d.groupby(["Month", "Radiologist"]).agg(Exams=("WorkUnits", "size"), WU=("WorkUnits", "sum"), RVU=("WorkRVU", "sum")).round(2).reset_index()
         st.subheader("Aggregates")
         csv_button("Download reader by month (.csv)", by, "admin_reader_month", "admin:aggregates")
         st.subheader("Row-level exams")
+        if PRODUCTION:
+            st.info("Row-level downloads are disabled for the production pilot.")
+            return
         st.caption("No AccessionNumber. A reason is required and is written to the audit log.")
         why = st.text_input("Reason for the row-level export (at least 10 characters)")
         if len(why.strip()) < 10:
@@ -403,6 +458,8 @@ def admin():
 
 pages = [st.Page(home, title="Home", icon=":material/home:", default=True),
          st.Page(my_data, title="My data", icon=":material/person:", url_path="my-data")]
+if PRODUCTION and cfg.get("reference"):
+    pages.append(st.Page(approved_reference, title="Exam reference", url_path="exam-reference"))
 if user.is_admin:
     pages.append(st.Page(admin, title="Admin", icon=":material/admin_panel_settings:", url_path="admin"))
 st.navigation(pages).run()

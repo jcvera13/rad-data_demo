@@ -2,7 +2,7 @@
 """make_demo_db - build a FABRICATED demo database for trying rad-data locally.
 
 Nothing here is real: reader IDs are demo_rad01.., accession numbers are DEMO########, exam values are invented.
-Writes demo/rad_data_demo.db (one table, the 16-column examaudit schema) and demo/ReferenceData_demo.csv
+Writes rad_data_demo.db and ReferenceData_demo.csv under demo/generated/
 (a small lookup with four exams deliberately missing so the 'Dictionary gaps' tile has something to show).
 
 Run:  python make_demo_db.py
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-OUT = Path(__file__).resolve().parent / "demo"
+OUT = Path(__file__).resolve().parent / "demo" / "generated"
 
 # (description, modality, work units, typical read minutes)
 EXAMS = [
@@ -46,10 +46,10 @@ HOUR_W = [4, 8, 10, 10, 9, 6, 8, 9, 8, 6, 4, 2]
 DRIFT = {"mr knee w/o contrast": 1.25, "us thyroid": 0.8}   # recorded WU deliberately off the lookup, for the Lookup check tile
 
 
-def main(seed: int = 7) -> None:
+def main(seed: int = 7, out: Path = OUT) -> None:
     rnd = random.Random(seed)
     arnd = random.Random(seed + 1)   # separate stream for AssignedTo so the other demo values stay as before
-    OUT.mkdir(exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     pace = [0.85, 0.92, 1.0, 1.0, 1.05, 1.1, 0.95, 0.9, 1.2, 1.0, 1.15, 0.8]  # read-time factor per reader
     readers = {f"demo_rad{i:02d}": p for i, p in enumerate(pace, 1)}
     names = list(readers)
@@ -98,15 +98,15 @@ def main(seed: int = 7) -> None:
         add(pd.Timestamp("2026-09-15"), "demo_rad13")
 
     df = pd.DataFrame(rows)
-    con = sqlite3.connect(OUT / "rad_data_demo.db")
+    con = sqlite3.connect(out / "rad_data_demo.db")
     df.to_sql("exams", con, index=False, if_exists="replace")
     con.close()
 
     ref = [(d, "demo", wu, round(wu * 10), m.lower(), "xr" if m == "CR" else m.lower())
            for d, m, wu, _ in EXAMS if d not in NOT_IN_LOOKUP]
     ref.append(("cr hand*", "demo", 1.0, 10, "cr", "xr"))
-    pd.DataFrame(ref, columns=["exam", "part", "wrvu", "ppc", "modality", "log"]).to_csv(OUT / "ReferenceData_demo.csv", index=False)
-    print(f"{len(df):,} fabricated exams, {df['Radiologist'].nunique()} readers -> {OUT}")
+    pd.DataFrame(ref, columns=["exam", "part", "wrvu", "ppc", "modality", "log"]).to_csv(out / "ReferenceData_demo.csv", index=False)
+    print(f"{len(df):,} fabricated exams, {df['Radiologist'].nunique()} readers -> {out}")
 
 
 if __name__ == "__main__":
