@@ -40,3 +40,5 @@ Status labels: **confirmed** = owner definition or supplied workflow diagram; **
 
 Document exact source path, type, precision, nullable policy, validation status, timezone, refresh cadence, filter/pagination behavior, and ownership in a versioned registry. Never store PID, report text, OBX narrative, passwords, tokens or full XML by default. Metadata and pseudonyms remain sensitive.
 
+
+The implemented offline adapters accept synthetic Fluency CSV, saved PHP completed-detail, Order Search, and distribution fixture tables, and packaged AMICAS activity XML. See [the offline protocol and source limitations](EDGE.md). Production XML and internal PHP access reside on the clinical Windows workstation. Development runs separately.

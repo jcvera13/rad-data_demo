@@ -1,6 +1,6 @@
 # Local-first architecture
 
-Proposed, not implemented. Inspect the actual repository before choosing paths or changing schema. Reuse ExamAudit modules, existing RadFetch, SQLite and Streamlit.
+The [offline edge implementation](EDGE.md) runs independently of Streamlit. The diagram and logical model below describe the intended reporting integration. The offline receiver stages observations in its own SQLite database.
 
     Local XML -> RadCapture (proposed adapter) --+
     Saved HTML / PHP -> RadFetch adapter -------+--> validation -> SQLite -> existing UI
