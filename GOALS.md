@@ -32,7 +32,8 @@ The 19 synthetic edge tests pass on the current schema. The recovery drill resto
 
 - Duplicate replay passed. Summary AMT and raw Detail ExamAmt both totaled 8. Six Detail rows became five after removing one identical duplicate. RadFetch flagged one accession with conflicting reader and ExamValue fields and withheld it. The two remaining eligible procedure rows counted as one provisional accession. A partial response preserved the prior batch.
 - Zero-result replay passed. The same HTML yielded zero eligible accessions and no batch with a direct HTTP 200 POST for 11/8/2026 and was rejected with initial GET metadata. Wrong or invalid dates, redirects, failed HTTP status, missing context and a body digest mismatch were also rejected.
-- The saved December 3 report reconciled exactly at 791 amount units across 10 readers and 100 reader-by-modality cells. The offline parser tests used synthetic data. Live retrieval and clinical reconciliation remain pending.
+- December 3, 2026 passed PHP-to-RadFetch reconciliation. The saved PHP report and RadFetch CSV each contained 782 detail rows. Removing five identical duplicates yielded **777 provisional completed accessions**. All 10 reader counts matched, with zero missing or extra rows by accession, exam code, reader, and report date, and zero accessions withheld for conflicts. PHP Summary and Detail both totaled 791 amount units, with all 100 reader-by-modality cells matching. Recorded WU matched row for row, with a deduplicated subtotal of 2,753.24 WU and 14 rows missing WU.
+- Independent Fluency first-final verification for December 3 remains pending. The scheduled independent export currently covers dates through September 2026. Live retrieval remains pending.
 
 ### Daily counter acceptance checks, December 14, 2026
 
